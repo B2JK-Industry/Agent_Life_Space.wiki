@@ -24,7 +24,7 @@
 | Integration | `test_integration.py` | 34 | $0.00 |
 | E2E | `test_e2e_effectiveness.py` | 44 | $0.00 |
 | Security | `test_security.py` + `test_security_audit.py` | ~140 | $0.00 |
-| **Total** | | **652+** | **$0.00** |
+| **Total** | | **696+** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 

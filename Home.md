@@ -22,7 +22,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~12,300 |
-| Tests | 652+ |
+| Tests | 696+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |

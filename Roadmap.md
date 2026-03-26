@@ -16,7 +16,7 @@
 - [x] Anti-confabulation (runtime facts injection)
 - [x] Security hardening (safe mode, input sanitization, PID lockfile)
 - [x] Message queue persistence (crash recovery)
-- [x] 652+ automated tests (unit + integration + e2e + security audit)
+- [x] 696+ automated tests (unit + integration + e2e + security audit)
 - [x] Tunnel watchdog (auto-restart + Telegram notification)
 - [x] Code review command (/review)
 - [x] Knowledge base + RAG
