@@ -35,7 +35,9 @@ All other commands, work queue, and programming tasks are blocked. Safe mode che
 
 ### 4. Docker Sandbox
 
-All user code runs in isolated Docker containers:
+Code submitted via `/sandbox` command runs in isolated Docker containers. **Note:** Programming tasks via Claude CLI (`--dangerously-skip-permissions`) run on host filesystem — this is a deliberate trade-off for full file access. Set `AGENT_SANDBOX_ONLY=1` to block host file access and require Docker for all code execution.
+
+Sandbox configuration:
 
 ```
 docker run \

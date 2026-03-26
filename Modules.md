@@ -45,14 +45,25 @@ Template-based LLM communication. Anti-hallucination.
 - Retry with error feedback on invalid response (max 3)
 - Respects `request.model` parameter (default: Sonnet)
 
-### Model Router (`models.py`)
-Task classification and model selection.
+### LLM Provider (`llm_provider.py`)
+Provider-agnostic LLM interface. Three backends:
 
-| Task Type | Model | Timeout | Max Turns |
-|-----------|-------|---------|-----------|
-| simple, greeting, factual | Haiku | 60s | 1 |
-| chat, analysis, work_queue | Sonnet | 180s | 3 |
-| programming | Opus | 300s | 15 |
+| Backend | Class | Use case |
+|---------|-------|----------|
+| CLI | `ClaudeCliProvider` | Claude Code subprocess (Max subscription, $0) |
+| Anthropic API | `AnthropicProvider` | Direct SDK, tool_use support |
+| OpenAI API | `OpenAiProvider` | GPT, Ollama, vLLM, any OpenAI-compatible endpoint |
+
+Config via env: `LLM_BACKEND=cli|api`, `LLM_PROVIDER=anthropic|openai|local`.
+
+### Model Router (`models.py`)
+Task classification and provider-agnostic model selection.
+
+| Task Type | Tier | Anthropic | OpenAI | Timeout |
+|-----------|------|-----------|--------|---------|
+| simple, greeting, factual | FAST | Haiku | GPT-4o-mini | 60s |
+| chat, analysis, work_queue | BALANCED | Sonnet | GPT-4o | 180s |
+| programming | POWERFUL | Opus | o3 | 300s |
 
 ### Watchdog (`watchdog.py`)
 Health monitoring for all modules. Heartbeat-based, with psutil system metrics.

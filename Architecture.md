@@ -98,7 +98,7 @@ Router._deliver() -> handler(message) with timeout
 | Layer | Technology |
 |-------|-----------|
 | Language | Python 3.11+ |
-| LLM | Claude API (Haiku/Sonnet/Opus cascade) |
+| LLM | Provider-agnostic (Claude CLI, Anthropic API, OpenAI, Ollama) |
 | Database | SQLite (aiosqlite) |
 | Serialization | orjson (fast JSON) |
 | Validation | Pydantic v2 + jsonschema |
