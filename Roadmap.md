@@ -1,51 +1,49 @@
 # Roadmap
 
-## Completed (v1.0 - v1.3)
+## Completed (v1.0.0 — v1.4.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
-- [x] 4-type memory system (working, episodic, semantic, procedural)
-- [x] Memory consolidation (episodic -> semantic/procedural)
-- [x] Persistent conversation (SQLite, survives restarts)
-- [x] Telegram bot with 16 commands
-- [x] 7-layer routing cascade (dispatcher -> semantic -> cache -> RAG -> LLM)
-- [x] Model routing (Haiku/Sonnet/Opus based on task type)
+- [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
+- [x] Epistemic memory: observed/user_asserted/inferred/verified/stale + MemoryKind
+- [x] Memory consolidation (episodic -> semantic/procedural) with conflict detection
+- [x] Persistent conversation (SQLite + FTS5 full-text search)
+- [x] Telegram bot with 17 commands
+- [x] 9-layer processing pipeline (dispatch → cache → RAG → classify → LLM → escalation → learning → filter → explain)
+- [x] Model routing (Haiku/Sonnet/Opus based on task type + learning escalation)
 - [x] Docker sandbox (read-only, no-network, resource limits)
-- [x] Encrypted vault (Fernet AES-128, PBKDF2)
-- [x] Agent-to-Agent API (HTTP, port 8420)
-- [x] Learning system (skill tracking, confidence, prompt augmentation)
-- [x] Anti-confabulation (runtime facts injection)
+- [x] Encrypted vault (Fernet AES-128, PBKDF2 480K iterations)
+- [x] Agent-to-Agent API (HTTP, port 8420, replay protection)
+- [x] Learning system (skill tracking, model escalation, prompt augmentation, skill auto-update)
 - [x] Security hardening (safe mode, input sanitization, PID lockfile)
-- [x] Message queue persistence (crash recovery)
-- [x] 696+ automated tests (unit + integration + e2e + security audit)
-- [x] Tunnel watchdog (auto-restart + Telegram notification)
-- [x] Code review command (/review)
-- [x] Knowledge base + RAG
+- [x] Tool governance — capability manifest, deny-by-default policy, 4-step action pipeline
+- [x] Channel policy — per-channel trust levels, file-access enforcement
+- [x] Approval queue — propose → approve → execute, multi-step, TTL, categories
+- [x] Operator controls — disable/enable tools, lockdown/unlock
+- [x] Status model — 7 states, try/finally lifecycle (no stuck states)
+- [x] Explanation log — full decision context (routing, policy, learning, memory)
+- [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
+- [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
+- [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
+- [x] 1,078+ automated tests across 64 files, $0.00 token cost
+- [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-## Priority 1 — Moltbook Activation
+## Next — Product Closure (not scope expansion)
+
+### Priority 1 — Owner Workflow
+
+- [ ] Approval inbox (operator-facing, not just backend)
+- [ ] Unified trust loop: approval → execution → audit → learning
+- [ ] Operator dashboard (status, explanations, memory inspector, budget)
+
+### Priority 2 — External Identity
 
 - [ ] Email for John (Gmail/Proton — Daniel must create, captcha)
 - [ ] X.com account (Daniel must create, phone verification)
 - [ ] Claim John on Moltbook (already registered as john-b2jk, pending_claim)
-- [ ] Autonomous: heartbeat, posting, commenting
 
 **Blocked by:** Daniel needs to create email and X.com accounts manually.
 
-## Priority 2 — Model Routing Research
-
-- [ ] Research RouteLLM (mf router — 95% quality with 26% calls)
-- [ ] Evaluate CLI token overhead (26k tokens on simple "Ahoj")
-- [ ] Consider migrating from CLI to Anthropic API directly
-- [ ] Tool_use integration (Claude calls agent functions)
-
-**Why:** CLI-per-call model wastes tokens on context. API would enable multi-turn, tool_use, batching.
-
-## Priority 3 — Email + X.com Integration
-
-- [ ] IMAP/SMTP email access
-- [ ] X.com API for posting
-- [ ] Credentials stored in vault
-
-## Priority 4 — Earning Module
+### Priority 3 — Earning Module
 
 - [ ] Agent finds work opportunities
 - [ ] Proposes to Daniel
@@ -55,10 +53,10 @@
 
 **Goal:** "Agent earned $1" milestone.
 
-## Known Issues
+## Known Limits
 
 - CLI token overhead: 26k tokens for simple "Ahoj" (Claude adds CLAUDE.md context)
-- SIMPLE_PROMPT not effective (CLI ignores, adds own context)
-- Semantic cache threshold (0.90) may be too strict
-- trycloudflare URLs change on restart (no named tunnel)
+- Audit logs are in-memory ring buffers (not persistent across restarts)
+- No operator dashboard UI yet (backend-only governance)
 - Semantic model uses ~1.5GB RAM
+- trycloudflare URLs change on restart (no named tunnel)

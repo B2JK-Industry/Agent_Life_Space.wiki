@@ -1,14 +1,14 @@
 # Agent Life Space
 
-Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, acts through its own modules.
+Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, acts through its own modules. Personal sovereign operator — not a platform.
 
 ## Quick Links
 
 | | |
 |---|---|
-| **[Architecture](Architecture)** | System design, module map, data flow |
+| **[Architecture](Architecture)** | System design, 9-layer pipeline, data flow |
 | **[Modules](Modules)** | All modules in detail |
-| **[Security](Security)** | Vault, sandbox, auth, prompt injection |
+| **[Security](Security)** | Vault, sandbox, deny-by-default policy, channel enforcement |
 | **[API Reference](API-Reference)** | Agent-to-Agent HTTP API |
 | **[Deployment](Deployment)** | Setup, env vars, Cloudflare tunnel |
 | **[Testing](Testing)** | Test pyramid, coverage, how to run |
@@ -21,8 +21,8 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 | Metric | Value |
 |--------|-------|
-| Lines of code | ~12,300 |
-| Tests | 696+ |
+| Lines of code | ~17,400 |
+| Tests | 1,078+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -35,16 +35,24 @@ Daniel sends Telegram message
     |
 Input sanitization (prompt injection guard)
     |
-Internal dispatcher (deterministic - no LLM)
+Layer 1: Multi-task detection → work queue
+    |
+Layer 2: Internal dispatcher (deterministic — no LLM)
   -> status, health, tasks, budget, identity
     | (if not handled)
-Semantic router (embedding-based intent detection)
-    | (if not handled)
-Task classifier -> model selection (Haiku/Sonnet/Opus)
+Layer 3: Semantic cache → early return on hit
     |
-Claude CLI call with context (persistent conversation + RAG)
+Layer 4: RAG retrieval → direct answer or augment
     |
-Response -> Telegram
+Layer 5: Task classification + learning-based model escalation
     |
-Store in memory + learning feedback
+Layer 6: LLM call (CLI or API with tool use)
+    |
+Layer 7: Post-routing quality escalation (re-run with stronger model)
+    |
+Layer 8: Learning feedback + skill auto-update
+    |
+Layer 9: Channel policy filter + explanation log
+    |
+Response → Telegram
 ```

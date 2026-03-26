@@ -20,6 +20,12 @@
 |  +----------+  +---------------------+      |
 |  |LLM Router|  |    Job Runner       |      |
 |  +----------+  +---------------------+      |
+|                                              |
+|  +-------------------------------------------+
+|  | Governance layer:                         |
+|  |   ApprovalQueue, OperatorControls,        |
+|  |   ToolPolicy, StatusModel, ExplanationLog |
+|  +-------------------------------------------+
 +----------------------------------------------+
 ```
 
@@ -27,46 +33,61 @@
 
 | Module | Path | Purpose | LOC |
 |--------|------|---------|-----|
-| **Core** | `agent/core/` | Orchestration, routing, messages, sandbox | 4,266 |
-| **Brain** | `agent/brain/` | Decision engine, dispatcher, semantic router, skills | 2,827 |
-| **Social** | `agent/social/` | Telegram bot, handler, Agent API | 1,841 |
-| **Memory** | `agent/memory/` | 4-type store, persistent conversation, RAG, cache | 1,290 |
-| **Finance** | `agent/finance/` | Budget tracking, proposals, approval | 456 |
-| **Tasks** | `agent/tasks/` | Task lifecycle (CRUD, priority queue) | 364 |
-| **Projects** | `agent/projects/` | Project scoping | 305 |
-| **Work** | `agent/work/` | Workspace isolation | 230 |
-| **Logs** | `agent/logs/` | Structured logging, secret redaction | 210 |
-| **Vault** | `agent/vault/` | Encrypted secrets (Fernet AES-128) | 203 |
+| **Core** | `agent/core/` | Orchestration, routing, tool policy, approval, status, explanation, brain | ~7,900 |
+| **Brain** | `agent/brain/` | Decision engine, dispatcher, semantic router, skills, learning | ~2,700 |
+| **Social** | `agent/social/` | Telegram bot, handler, Agent API, channel policy | ~2,300 |
+| **Memory** | `agent/memory/` | 4-type store + provenance, persistent conversation, RAG, cache | ~1,800 |
+| **Finance** | `agent/finance/` | Budget tracking, proposals, approval, risk templates, budget policy | ~850 |
+| **Tasks** | `agent/tasks/` | Task lifecycle (CRUD, priority queue) | ~360 |
+| **Projects** | `agent/projects/` | Project scoping | ~305 |
+| **Work** | `agent/work/` | SQLite-backed workspaces, audit trail, recovery | ~430 |
+| **Logs** | `agent/logs/` | Structured logging, secret redaction | ~210 |
+| **Vault** | `agent/vault/` | Encrypted secrets (Fernet AES-128) | ~200 |
 
 ## Data Flow
 
-### Telegram Message Flow
+### 9-Layer Processing Pipeline (brain.py)
 
 ```
-1. TelegramBot.poll_updates()
-   -> raw polling, not webhooks
-
-2. TelegramHandler.handle()
-   -> input sanitization (prompt injection guard)
-   -> owner identification
-   -> safe mode for non-owners in groups
-
-3. Routing cascade (7 layers, cheapest first):
-   Layer 0: Empty/blocked -> instant reject
-   Layer 1: /command -> direct handler (0 tokens)
-   Layer 2: InternalDispatcher -> pattern match (0 tokens)
-   Layer 3: SemanticRouter -> embedding classification (0 tokens)
-   Layer 4: SemanticCache -> cached response (0 tokens)
-   Layer 5: RAG -> knowledge base lookup (0 tokens)
-   Layer 6: Task classifier -> Haiku/Sonnet/Opus
-   Layer 7: Claude CLI call (tokens used here)
-
-4. Response
-   -> store in memory (episodic)
-   -> persist conversation (SQLite)
-   -> cache response (semantic cache)
-   -> learning feedback
-   -> send to Telegram
+process() — wrapped in try/finally (status always resets to IDLE)
+    |
+    +-> _process_inner()
+        |
+        Layer 1: Multi-task detection → work queue (numbered lists, action prefixes)
+            -> early return if multi-task
+        |
+        Layer 2: Internal dispatch (deterministic, no LLM)
+            -> status, health, tasks, budget, identity
+            -> early return if handled
+        |
+        Layer 3: Semantic cache lookup
+            -> early return on cache hit
+        |
+        Layer 4: RAG retrieval (knowledge base)
+            -> "direct": early return with KB answer
+            -> "augment": inject context into prompt
+        |
+        Layer 5: Task classification + model selection
+            -> classify_task() → get_model()
+            -> learning-based model escalation (adapt_model)
+            -> learning-augmented prompt (augment_prompt)
+            -> channel enforcement: restricted channels block file access
+        |
+        Layer 6: LLM call
+            -> API backend: ToolUseLoop (multi-turn with function calling)
+            -> CLI backend: direct generate (with channel-enforced file access)
+        |
+        Layer 7: Post-routing quality escalation
+            -> assess_quality() → re-run with stronger model if needed
+            -> skipped for tool-loop responses (preserves tool context)
+        |
+        Layer 8: Learning feedback + skill auto-update
+            -> process_outcome() (model, task, reply)
+            -> _auto_update_skills() (pattern detection in reply)
+        |
+        Layer 9: Channel policy filter + explanation log
+            -> classify_response() + can_send_response()
+            -> ExplanationLog: routing, policy, learning, memory context
 ```
 
 ### Message Router Flow
@@ -87,11 +108,13 @@ Router._deliver() -> handler(message) with timeout
 
 ## Key Design Principles
 
-1. **Anti-stochastika** — LLM only where it adds value. Algorithms for routing, scoring, scheduling.
+1. **Anti-stochastika** — LLM only where it adds value. Algorithms for routing, scoring, scheduling, policy.
 2. **Fail-fast** — No silent degradation. Missing keys, corrupt data, stale processes = immediate error.
 3. **Human-in-the-loop** — All financial actions require approval. Agent proposes, Daniel decides.
-4. **Defense in depth** — Input sanitization + safe mode + sandbox + vault + rate limiting.
-5. **Persistent state** — Memory, conversations, messages survive crashes (SQLite everywhere).
+4. **Defense in depth** — Input sanitization + safe mode + sandbox + vault + rate limiting + channel policy.
+5. **Persistent state** — Memory, conversations, messages, workspaces survive crashes (SQLite everywhere).
+6. **Deny-by-default** — Unknown tools blocked. Restricted channels blocked. Approval required for high-risk ops.
+7. **Explainability** — Every decision logged with routing signals, policy decisions, learning context, memory provenance.
 
 ## Technology Stack
 
@@ -109,3 +132,5 @@ Router._deliver() -> handler(message) with timeout
 | HTTP | aiohttp (server + client) |
 | Scheduling | APScheduler |
 | Monitoring | psutil |
+| Type checking | mypy (strict, core modules) |
+| Linting | ruff |

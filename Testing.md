@@ -3,28 +3,41 @@
 ## Test Pyramid
 
 ```
-        /\
-       /  \       Security Audit (50)
-      /    \      - automated, replaces manual audits
-     /------\
-    /        \    E2E Effectiveness (44)
-   /          \   - full agent flow, wiring verification
-  /------------\
- /              \ Integration (34)
-/                \- cross-module, finance, consolidation
-/------------------\
-|                    | Unit (~524)
-|                    | - individual modules in isolation
+          /\
+         /  \      Security (127)
+        /    \     - 3 files: injection, audit, invariants
+       /------\
+      /        \   Governance (30+)
+     /          \  - policy, approval, operator, channel
+    /------------\
+   /              \ Routing & Adversarial (40+)
+  /                \- eval, confusion, regression
+ /------------------\
+|                    | E2E Effectiveness (44)
+|                    | - full agent flow, wiring
+|--------------------+
+|                    | Integration (34)
+|                    | - cross-module, finance
+|--------------------+
+|                    | Unit (~580)
+|                    | - individual modules
 +--------------------+
 ```
 
-| Layer | File | Tests | Token Cost |
-|-------|------|-------|-----------|
-| Unit | 28 test files | ~524 | $0.00 |
-| Integration | `test_integration.py` | 34 | $0.00 |
-| E2E | `test_e2e_effectiveness.py` | 44 | $0.00 |
-| Security | `test_security.py` + `test_security_audit.py` | ~140 | $0.00 |
-| **Total** | | **696+** | **$0.00** |
+| Layer | Tests | Files | Token Cost |
+|-------|-------|-------|-----------|
+| Unit | ~580 | 28 test files | $0.00 |
+| Integration | 34 | `test_integration.py` | $0.00 |
+| E2E | 44 | `test_e2e_effectiveness.py` | $0.00 |
+| Security | 127 | `test_security.py`, `test_security_audit.py`, `test_security_invariants.py` | $0.00 |
+| Routing | 40+ | `test_routing_eval.py`, `test_routing_adversarial.py`, `test_routing_confusion.py` | $0.00 |
+| Governance | 30+ | `test_tool_governance.py`, `test_policy_regression.py`, `test_policy_simulation.py`, `test_approval_queue.py`, `test_multi_step_approval.py`, `test_operator_controls.py`, `test_channel_policy.py` | $0.00 |
+| Memory | 30+ | `test_provenance.py`, `test_memory_conflicts.py`, `test_memory_consolidation.py`, `test_memory_separation.py`, `test_memory_inspection.py` | $0.00 |
+| Finance | 20+ | `test_budget_policy.py`, `test_risk_templates.py`, `test_finance_approval.py`, `test_proposal_lifecycle.py` | $0.00 |
+| Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
+| Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
+| Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
+| **Total** | **1,078+** | **64 test files** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
@@ -35,9 +48,9 @@ All tests are offline. No API calls, no network, no Docker needed.
 .venv/bin/python -m pytest tests/ -q
 
 # Specific layer
-.venv/bin/python -m pytest tests/test_integration.py -v
-.venv/bin/python -m pytest tests/test_e2e_effectiveness.py -v
 .venv/bin/python -m pytest tests/test_security_audit.py -v
+.venv/bin/python -m pytest tests/test_policy_regression.py -v
+.venv/bin/python -m pytest tests/test_audit_v2_regressions.py -v
 
 # Single test class
 .venv/bin/python -m pytest tests/test_integration.py::TestFinanceIntegration -v
@@ -46,55 +59,38 @@ All tests are offline. No API calls, no network, no Docker needed.
 .venv/bin/python -m pytest tests/ --cov=agent --cov-report=term-missing
 ```
 
-## What Each Layer Tests
+## CI Quality Gates (Hard)
 
-### Unit Tests
-Individual module functionality in isolation. Mocked dependencies.
+All gates are hard failures — no `|| true`:
 
-Examples: `test_memory.py`, `test_vault.py`, `test_router.py`, `test_models.py`
+| Gate | Tool | Threshold |
+|------|------|-----------|
+| Lint | ruff | 0 errors |
+| Type check | mypy | 0 errors (10 core modules) |
+| Tests | pytest | 0 failures |
+| Test count | pytest | >= 1000 tests |
+| Performance | timeout | < 60 seconds |
+| Architecture | grep | No duplicate persona, no hardcoded paths, sandbox default = "1" |
+| Security | pytest | test_security_audit.py passes |
 
-### Integration Tests (`test_integration.py`)
-Modules working together through the orchestrator.
+## Key Test Categories
 
-- **TestCrossModuleIntegration** — brain<->memory<->tasks via router
-- **TestDispatcherIntegration** — internal dispatch vs LLM fallback
-- **TestFinanceIntegration** — propose -> approve -> complete lifecycle
-- **TestConsolidationIntegration** — episodic -> semantic pattern detection
-- **TestMessagePriorityIntegration** — CRITICAL delivered before NORMAL
-- **TestMultiModuleScenario** — real-world flows across all modules
+### Security Tests (127)
+- Prompt injection: 10+ attack patterns in EN + SK
+- Hardcoded secrets: AST scan of all .py files
+- SQL safety: parameterized queries only
+- Sandbox isolation: Docker flags, image whitelist
+- API auth: mutation endpoints require Bearer token
 
-### E2E Effectiveness Tests (`test_e2e_effectiveness.py`)
-Verify the agent actually USES all its modules, not just that they exist.
+### Governance Tests (30+)
+- Tool policy: deny-by-default, channel restriction, owner-only, safe mode
+- Approval: multi-step, TTL expiry, same-person dedup
+- Operator controls: disable/enable, lockdown/unlock
+- Channel policy: trust levels, response filtering
 
-- Memory stored AND retrieved AND influences decisions
-- Persistent conversation survives across calls
-- Router persists messages to SQLite (crash recovery)
-- Task lifecycle: create -> start -> complete
-- Model routing: Haiku for greetings, Opus for code
-- Safe mode blocks non-owners
-- Vault enforces encryption
-
-### Security Audit Tests (`test_security_audit.py`)
-Automated replacement for manual security audits. 13 categories:
-
-1. **No hardcoded secrets** — scans all .py files
-2. **SQL injection** — parameterized queries only
-3. **No eval/exec** — AST-level scan
-4. **Vault encryption** — fail-fast, PBKDF2 iterations
-5. **Sandbox isolation** — Docker flags, image whitelist
-6. **API auth** — mutation endpoints require Bearer token
-7. **Log redaction** — secrets stripped from logs
-8. **Subprocess safety** — no shell=True
-9. **Prompt injection** — 10 attack patterns blocked
-10. **Path traversal** — project root confinement
-11. **Message TTL** — expired messages detected
-12. **Env var security** — safe defaults
-13. **Owner enforcement** — safe mode check ordering
-
-## Adding New Tests
-
-Follow the convention:
-- Unit test: `tests/test_{module_name}.py`
-- Use `pytest.fixture` with `tempfile.TemporaryDirectory` for DB tests
-- Use `AsyncMock`/`MagicMock` for external dependencies
-- Never make real API calls in tests
+### Regression Tests (14)
+- Restricted channel enforcement (5 tests)
+- Approval enforcement (2 tests)
+- Deny-by-default completeness (2 tests)
+- Status lifecycle — no stuck states (3 tests)
+- Channel file access policy (1 test)
