@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.6.0)
+## Completed (v1.0.0 — v1.7.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,21 +24,22 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,262+ automated tests across the current suite, $0.00 token cost
+- [x] 1,273+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.6.0
+### Newly closed in v1.7.0
 
-- [x] Build and review jobs now persist shared `ProductJobRecord` metadata in
-  the control plane
-- [x] Retained artifact records now track policy, expiry, recoverability, and
-  active/expired state across build, review, trace, and delivery-bundle
-  outputs
-- [x] Shared policy now covers job persistence, artifact retention, delivery,
-  review-gate, and external gateway defaults
-- [x] Per-job usage, token, and cost data now land in a durable shared ledger
-- [x] Operator report and CLI now expose persisted jobs, retained artifacts,
-  cost-ledger entries, and recorded-cost totals
+- [x] Telegram and HTTP API review entrypoints now route through
+  `ReviewService` and persist consistent job, artifact, and trace metadata
+- [x] Review execution now uses deterministic shared policies for repo and diff
+  access, with explicit blocks for unsupported sources and review modes
+- [x] Operator intake now applies live hard-cap, soft-cap, and stop-loss budget
+  rules before runtime execution and diverts risky work into approvals
+- [x] Operator report and CLI now expose budget posture, warnings, remaining
+  daily/monthly envelope, and approval-aware intake outcomes
+- [x] Builder verification now prefers repo-local toolchains when available and
+  uses explicit verification results as the acceptance proxy when no criteria
+  are supplied
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, tag, GitHub Release, and wiki update
 
@@ -46,14 +47,14 @@
 
 ### Priority 1 — Review And Policy Boundary Closure
 
-- [ ] Route Telegram/API review entrypoints through `ReviewService`
-- [ ] Bring repo/diff analysis under the shared execution and policy boundary
+- [x] Route Telegram/API review entrypoints through `ReviewService`
+- [x] Bring repo/diff analysis under the shared execution and policy boundary
 - [ ] Support approvals for risky execution and external delivery
 
 ### Priority 2 — Runtime Budget Control
 
-- [ ] Add hard budget, soft budget, and stop-loss behavior
-- [ ] Surface cost and margin hints to the operator
+- [x] Add hard budget, soft budget, and stop-loss behavior
+- [x] Surface cost and margin hints to the operator
 - [ ] Make escalation budget-aware
 
 ### Priority 3 — Honest Operator Workflow
@@ -86,8 +87,9 @@
 
 - CLI token overhead: 26k tokens for simple "Ahoj" (Claude adds CLAUDE.md context)
 - No operator dashboard UI yet (CLI + mock TS surface only)
-- Shared persistence, retention, and cost-ledger foundations now exist, but
-  runtime budget enforcement and evidence packaging are still incomplete
+- Shared persistence, retention, and runtime budget enforcement now exist, but
+  escalation policy, evidence packaging, and remote acquisition handling are
+  still incomplete
 - Planner output is now durable and queryable, but not yet a full distributed
   execution history
 - Semantic model uses ~1.5GB RAM
