@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.4.2)
+## Completed (v1.0.0 — v1.4.3)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,33 +24,39 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,241+ automated tests across the current suite, $0.00 token cost
+- [x] 1,248+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.4.2
+### Newly closed in v1.4.3
 
-- [x] Review jobs migrated onto shared control-plane primitives
-- [x] Shared job queries extended across build/review/task/job-runner/agent-loop
-- [x] Approval requests made persistent and queryable with job/artifact linkage
-- [x] Operator report/inbox runtime surface added (`python -m agent --report`)
-- [x] Unified operator intake and qualification added (`python -m agent --intake-*`)
-- [x] Builder capability catalog and resumable checkpoints added
+- [x] Runtime coexistence rules made explicit (`BuildJob`, `ReviewJob`, `Task`, `JobRunner`, `AgentLoop`)
+- [x] Shared artifact query/recovery surface added across build and review
+- [x] Artifact storage recovery now preserves `format` metadata
+- [x] `JobPlan` model and planner output added to unified operator intake
+- [x] Operator report now includes recent artifacts alongside jobs and approvals
+- [x] Release workflow validated end-to-end with GitHub-generated verified merge commit
 
 ## Next — Product Closure (not scope expansion)
 
-### Priority 1 — Operator Planning
+### Priority 1 — Planner Deepening
 
-- [ ] Reconcile coexistence rules between ReviewJob, Task, JobRunner, and AgentLoop
-- [ ] Shared artifact query/recovery surface across build and review
-- [ ] JobPlan model and planner outputs on top of unified intake
+- [ ] Deepen qualification with stronger scope, risk, and budget envelopes
+- [ ] Split `JobPlan` into richer review/build/verify/deliver phases
+- [ ] Assign capabilities and budget envelopes more explicitly in planning
 
-### Priority 2 — Owner Workflow
+### Priority 2 — Builder Closure
+
+- [ ] Capture real patch-set artifacts for builder output
+- [ ] Add richer domain-specific acceptance evaluators
+- [ ] Move from placeholder build step toward real implementation execution
+
+### Priority 3 — Owner Workflow
 
 - [ ] Approval inbox (operator-facing, not just backend)
 - [ ] Unified trust loop: approval → execution → audit → learning
 - [ ] Operator dashboard (status, explanations, memory inspector, budget)
 
-### Priority 3 — External Identity
+### Priority 4 — External Identity
 
 - [ ] Email for John (Gmail/Proton — Daniel must create, captcha)
 - [ ] X.com account (Daniel must create, phone verification)
@@ -58,7 +64,7 @@
 
 **Blocked by:** Daniel needs to create email and X.com accounts manually.
 
-### Priority 4 — Earning Module
+### Priority 5 — Earning Module
 
 - [ ] Agent finds work opportunities
 - [ ] Proposes to Daniel
@@ -72,6 +78,7 @@
 
 - CLI token overhead: 26k tokens for simple "Ahoj" (Claude adds CLAUDE.md context)
 - No operator dashboard UI yet (CLI + mock TS surface only)
-- Shared artifacts are still domain-specific, not one query surface
+- Shared artifacts are queryable across domains now, but retention policy and
+  builder patch export are still incomplete
 - Semantic model uses ~1.5GB RAM
 - trycloudflare URLs change on restart (no named tunnel)
