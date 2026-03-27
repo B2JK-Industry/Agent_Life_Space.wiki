@@ -16,17 +16,28 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.4.2](Release-1.4.2)** | Control-plane expansion release highlights |
 
 ## Stats
 
 | Metric | Value |
 |--------|-------|
-| Lines of code | ~17,400 |
-| Tests | 1,078+ |
+| Lines of code | ~20,000 |
+| Tests | 1,241+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
 | Server | Acer Aspire V, i7-5500U, 8GB RAM, Ubuntu 24.04 |
+
+## Current Release
+
+Current stable tag: `v1.4.2`
+
+Highlights:
+- shared control-plane primitives now back both review and build jobs directly
+- shared job queries now cover build, review, task, job-runner, and agent-loop
+- approval requests are persistent and queryable with job/artifact linkage
+- operator report/inbox and unified intake now exist in runtime CLI surfaces
 
 ## How it works (30 seconds)
 
