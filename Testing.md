@@ -37,19 +37,17 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,251+** | **current suite** | **$0.00** |
+| **Total** | **1,255+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.4.4)
+## Recent Coverage Additions (v1.4.5)
 
-- qualification coverage for scope signals, risk levels, and policy-backed
-  budget envelopes
-- phase-aware `JobPlan` coverage across qualify/review/build/verify/deliver
-  planner outputs
-- capability assignment coverage for build and review planning
-- builder intake coverage ensuring planner-selected capability ids reach
-  `BuildIntake`
+- deterministic builder patch/diff artifact coverage
+- richer acceptance evaluation coverage for documentation, target-file, and
+  security/review-backed criteria
+- build delivery package preview and approval-linkage coverage
+- operator report coverage for workspace health and worker execution summaries
 
 ## Running Tests
 

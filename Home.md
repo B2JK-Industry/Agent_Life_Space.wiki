@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.4.5](Release-1.4.5)** | Builder delivery package and operator health release highlights |
 | **[Release 1.4.4](Release-1.4.4)** | Planner qualification and phase routing release highlights |
 | **[Release 1.4.3](Release-1.4.3)** | Runtime model and artifact planning release highlights |
 | **[Release 1.4.2](Release-1.4.2)** | Control-plane expansion release highlights |
@@ -25,7 +26,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,251+ |
+| Tests | 1,255+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -33,14 +34,15 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.4.4`
+Current stable tag: `v1.4.5`
 
 Highlights:
-- unified operator intake now resolves scope signals, risk factors, and a
-  policy-backed budget envelope
-- `JobPlan` now exposes explicit qualify/review/build/verify/deliver phases
-- planner output now assigns build catalog capabilities plus planner profiles
-- planner-selected build capability ids now flow into `BuildIntake`
+- builder now exports deterministic patch + diff artifacts
+- build jobs now assemble a shared delivery package preview and request
+  approval for external handoff
+- acceptance evaluation now understands review/security plus
+  docs/target-file change signals
+- operator report now shows workspace health and worker execution summaries
 
 ## How it works (30 seconds)
 

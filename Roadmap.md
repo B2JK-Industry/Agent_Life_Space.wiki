@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.4.4)
+## Completed (v1.0.0 — v1.4.5)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,34 +24,35 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,251+ automated tests across the current suite, $0.00 token cost
+- [x] 1,255+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.4.4
+### Newly closed in v1.4.5
 
-- [x] Unified operator intake now resolves scope signals, risk factors, and a
-  policy-backed budget envelope using `BudgetPolicy` plus live finance budget
-  state when available
-- [x] `JobPlan` now exposes explicit qualify/review/build/verify/deliver phases
-  in preview and submit flows
-- [x] Planner output now assigns concrete build catalog capabilities plus
-  planner profiles and structured budget metadata
-- [x] Planner-selected build capability ids now flow into `BuildIntake`
+- [x] Builder now captures deterministic patch + diff artifacts by comparing
+  source repo and workspace
+- [x] Acceptance now supports richer deterministic evaluation using review,
+  documentation, and target-file change signals
+- [x] Builder now assembles a shared delivery package preview with verification,
+  acceptance, patch, diff, review, findings, and workspace payloads
+- [x] Delivery approvals now link jobs, artifacts, workspaces, and bundles
+- [x] Operator report now includes workspace health and worker execution
+  summaries
 - [x] Release workflow repeated successfully with GitHub merge + GitHub Release
 
 ## Next — Product Closure (not scope expansion)
 
 ### Priority 1 — Builder Closure
 
-- [ ] Capture real patch-set artifacts for builder output
-- [ ] Add richer domain-specific acceptance evaluators
 - [ ] Move from placeholder build step toward real implementation execution
+- [ ] Add build-specific verification discovery for implementation jobs
+- [ ] Make review-after-build policy configurable
 
 ### Priority 2 — Operator Handoff
 
 - [ ] Persist or expose planner output for richer operator handoff
 - [ ] Record execution traces for planning decisions
-- [ ] Define and assemble first-class delivery packages
+- [ ] Record delivery status and handoff audit events
 
 ### Priority 3 — Owner Workflow
 
@@ -81,9 +82,9 @@
 
 - CLI token overhead: 26k tokens for simple "Ahoj" (Claude adds CLAUDE.md context)
 - No operator dashboard UI yet (CLI + mock TS surface only)
-- Shared artifacts are queryable across domains now, but retention policy and
-  builder patch export are still incomplete
-- Planner output is now phase-aware and budget-aware, but still not durable as a
-  first-class handoff object
+- Shared artifacts and build delivery packages exist now, but retention policy
+  and delivery audit events are still incomplete
+- Planner output is now phase-aware and budget-aware, but still not durable as
+  a first-class handoff object
 - Semantic model uses ~1.5GB RAM
 - trycloudflare URLs change on restart (no named tunnel)
