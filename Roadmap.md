@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.4.5)
+## Completed (v1.0.0 — v1.5.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,41 +24,51 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,255+ automated tests across the current suite, $0.00 token cost
+- [x] 1,260+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.4.5
+### Newly closed in v1.5.0
 
-- [x] Builder now captures deterministic patch + diff artifacts by comparing
-  source repo and workspace
-- [x] Acceptance now supports richer deterministic evaluation using review,
-  documentation, and target-file change signals
-- [x] Builder now assembles a shared delivery package preview with verification,
-  acceptance, patch, diff, review, findings, and workspace payloads
-- [x] Delivery approvals now link jobs, artifacts, workspaces, and bundles
-- [x] Operator report now includes workspace health and worker execution
-  summaries
-- [x] Release workflow repeated successfully with GitHub merge + GitHub Release
+- [x] Operator intake preview/submit now persists first-class `JobPlan`
+  handoff records with stable plan IDs
+- [x] Planning decisions now emit durable qualification, budget, capability,
+  delivery, verification-discovery, and review-policy traces
+- [x] Builder verification now performs repo-aware discovery for test, lint,
+  and typecheck surfaces
+- [x] Post-build review thresholds are now governed by explicit deterministic
+  review-gate policies
+- [x] Builder delivery now records lifecycle state and audit events across
+  prepare, approval request, approval refresh, rejection, and handoff
+- [x] Workspace records are now queryable as shared joins over jobs,
+  artifacts, approvals, and delivery bundles
+- [x] Operator report and CLI now expose plans, traces, workspaces,
+  deliveries, and handoff actions
+- [x] Release workflow repeated successfully with GitHub merge, verified merge
+  commit, tag, GitHub Release, and wiki update
 
 ## Next — Product Closure (not scope expansion)
 
-### Priority 1 — Builder Closure
+### Priority 1 — Shared Persistence And Policy Closure
 
-- [ ] Move from placeholder build step toward real implementation execution
-- [ ] Add build-specific verification discovery for implementation jobs
-- [ ] Make review-after-build policy configurable
+- [ ] Add artifact retention and recovery rules across shared control-plane
+  records
+- [ ] Extend the policy model to job, artifact, delivery, and external gateway
+  decisions
+- [ ] Persist richer job metadata, execution, artifact, and cost records
+  through the shared control plane
 
-### Priority 2 — Operator Handoff
+### Priority 2 — Observability And Entry Surfaces
 
-- [ ] Persist or expose planner output for richer operator handoff
-- [ ] Record execution traces for planning decisions
-- [ ] Record delivery status and handoff audit events
+- [ ] Record per-job model usage and token cost
+- [ ] Route Telegram/API review entrypoints through `ReviewService`
+- [ ] Bring repo/diff analysis under the shared execution and policy boundary
 
-### Priority 3 — Owner Workflow
+### Priority 3 — Honest Operator Workflow
 
-- [ ] Approval inbox (operator-facing, not just backend)
-- [ ] Unified trust loop: approval → execution → audit → learning
-- [ ] Operator dashboard (status, explanations, memory inspector, budget)
+- [ ] Reject unsupported remote-acquisition work cleanly and honestly
+- [ ] Add hard, soft, and stop-loss budget behavior
+- [ ] Build a live operator backend/UI on top of the current CLI and TS
+  contracts
 
 ### Priority 4 — External Identity
 
@@ -82,9 +92,9 @@
 
 - CLI token overhead: 26k tokens for simple "Ahoj" (Claude adds CLAUDE.md context)
 - No operator dashboard UI yet (CLI + mock TS surface only)
-- Shared artifacts and build delivery packages exist now, but retention policy
-  and delivery audit events are still incomplete
-- Planner output is now phase-aware and budget-aware, but still not durable as
-  a first-class handoff object
+- Shared artifacts, plans, deliveries, and workspaces exist now, but retention
+  and cost-ledger policy are still incomplete
+- Planner output is now durable and queryable, but not yet a full distributed
+  execution history
 - Semantic model uses ~1.5GB RAM
 - trycloudflare URLs change on restart (no named tunnel)

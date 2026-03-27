@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.5.0](Release-1.5.0)** | Durable planning and delivery lifecycle release highlights |
 | **[Release 1.4.5](Release-1.4.5)** | Builder delivery package and operator health release highlights |
 | **[Release 1.4.4](Release-1.4.4)** | Planner qualification and phase routing release highlights |
 | **[Release 1.4.3](Release-1.4.3)** | Runtime model and artifact planning release highlights |
@@ -26,7 +27,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,255+ |
+| Tests | 1,260+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -34,15 +35,15 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.4.5`
+Current stable tag: `v1.5.0`
 
 Highlights:
-- builder now exports deterministic patch + diff artifacts
-- build jobs now assemble a shared delivery package preview and request
-  approval for external handoff
-- acceptance evaluation now understands review/security plus
-  docs/target-file change signals
-- operator report now shows workspace health and worker execution summaries
+- operator planning now persists first-class `JobPlan` handoff records
+- planning decisions now emit durable shared control-plane traces
+- builder delivery now records lifecycle state and handoff audit events
+- workspaces now join to jobs, artifacts, approvals, and delivery bundles
+- builder verification discovery and post-build review gating are more
+  policy-driven
 
 ## How it works (30 seconds)
 
