@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.4.4](Release-1.4.4)** | Planner qualification and phase routing release highlights |
 | **[Release 1.4.3](Release-1.4.3)** | Runtime model and artifact planning release highlights |
 | **[Release 1.4.2](Release-1.4.2)** | Control-plane expansion release highlights |
 
@@ -24,7 +25,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,248+ |
+| Tests | 1,251+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -32,14 +33,14 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.4.3`
+Current stable tag: `v1.4.4`
 
 Highlights:
-- explicit runtime coexistence rules now exist for product jobs, planning
-  tasks, infrastructure jobs, and conversational queue items
-- shared artifact query/recovery now spans build and review
-- unified operator intake now emits a real `JobPlan`
-- operator report now includes recent artifacts alongside jobs and approvals
+- unified operator intake now resolves scope signals, risk factors, and a
+  policy-backed budget envelope
+- `JobPlan` now exposes explicit qualify/review/build/verify/deliver phases
+- planner output now assigns build catalog capabilities plus planner profiles
+- planner-selected build capability ids now flow into `BuildIntake`
 
 ## How it works (30 seconds)
 

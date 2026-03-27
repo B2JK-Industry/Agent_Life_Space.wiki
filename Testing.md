@@ -37,17 +37,19 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,248+** | **current suite** | **$0.00** |
+| **Total** | **1,251+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.4.3)
+## Recent Coverage Additions (v1.4.4)
 
-- runtime coexistence model coverage for `BuildJob`, `ReviewJob`, `Task`,
-  `JobRunner`, and `AgentLoop`
-- shared artifact query/recovery tests across build and review
-- `JobPlan` preview/submit coverage on unified operator intake
-- artifact storage recovery coverage for persisted `format` metadata
+- qualification coverage for scope signals, risk levels, and policy-backed
+  budget envelopes
+- phase-aware `JobPlan` coverage across qualify/review/build/verify/deliver
+  planner outputs
+- capability assignment coverage for build and review planning
+- builder intake coverage ensuring planner-selected capability ids reach
+  `BuildIntake`
 
 ## Running Tests
 

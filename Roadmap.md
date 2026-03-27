@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.4.3)
+## Completed (v1.0.0 — v1.4.4)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,31 +24,34 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,248+ automated tests across the current suite, $0.00 token cost
+- [x] 1,251+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.4.3
+### Newly closed in v1.4.4
 
-- [x] Runtime coexistence rules made explicit (`BuildJob`, `ReviewJob`, `Task`, `JobRunner`, `AgentLoop`)
-- [x] Shared artifact query/recovery surface added across build and review
-- [x] Artifact storage recovery now preserves `format` metadata
-- [x] `JobPlan` model and planner output added to unified operator intake
-- [x] Operator report now includes recent artifacts alongside jobs and approvals
-- [x] Release workflow validated end-to-end with GitHub-generated verified merge commit
+- [x] Unified operator intake now resolves scope signals, risk factors, and a
+  policy-backed budget envelope using `BudgetPolicy` plus live finance budget
+  state when available
+- [x] `JobPlan` now exposes explicit qualify/review/build/verify/deliver phases
+  in preview and submit flows
+- [x] Planner output now assigns concrete build catalog capabilities plus
+  planner profiles and structured budget metadata
+- [x] Planner-selected build capability ids now flow into `BuildIntake`
+- [x] Release workflow repeated successfully with GitHub merge + GitHub Release
 
 ## Next — Product Closure (not scope expansion)
 
-### Priority 1 — Planner Deepening
-
-- [ ] Deepen qualification with stronger scope, risk, and budget envelopes
-- [ ] Split `JobPlan` into richer review/build/verify/deliver phases
-- [ ] Assign capabilities and budget envelopes more explicitly in planning
-
-### Priority 2 — Builder Closure
+### Priority 1 — Builder Closure
 
 - [ ] Capture real patch-set artifacts for builder output
 - [ ] Add richer domain-specific acceptance evaluators
 - [ ] Move from placeholder build step toward real implementation execution
+
+### Priority 2 — Operator Handoff
+
+- [ ] Persist or expose planner output for richer operator handoff
+- [ ] Record execution traces for planning decisions
+- [ ] Define and assemble first-class delivery packages
 
 ### Priority 3 — Owner Workflow
 
@@ -80,5 +83,7 @@
 - No operator dashboard UI yet (CLI + mock TS surface only)
 - Shared artifacts are queryable across domains now, but retention policy and
   builder patch export are still incomplete
+- Planner output is now phase-aware and budget-aware, but still not durable as a
+  first-class handoff object
 - Semantic model uses ~1.5GB RAM
 - trycloudflare URLs change on restart (no named tunnel)
