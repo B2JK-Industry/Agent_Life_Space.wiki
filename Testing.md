@@ -37,16 +37,17 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,260+** | **current suite** | **$0.00** |
+| **Total** | **1,262+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.5.0)
+## Recent Coverage Additions (v1.6.0)
 
-- persisted `JobPlan` handoff record and execution trace coverage
-- workspace join and builder delivery lifecycle coverage
-- repo-aware verification discovery coverage
-- policy-driven post-build review coverage
+- retained artifact expiry/recovery coverage in the shared control plane
+- orchestrator integration coverage for persisted product jobs, retained
+  delivery bundles, and per-job cost ledger records
+- shared artifact query/report retention metadata coverage
+- release verification repeated successfully through local + GitHub CI gates
 
 ## Running Tests
 

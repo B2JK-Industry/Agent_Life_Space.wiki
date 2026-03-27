@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.5.0)
+## Completed (v1.0.0 — v1.6.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,49 +24,43 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,260+ automated tests across the current suite, $0.00 token cost
+- [x] 1,262+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.5.0
+### Newly closed in v1.6.0
 
-- [x] Operator intake preview/submit now persists first-class `JobPlan`
-  handoff records with stable plan IDs
-- [x] Planning decisions now emit durable qualification, budget, capability,
-  delivery, verification-discovery, and review-policy traces
-- [x] Builder verification now performs repo-aware discovery for test, lint,
-  and typecheck surfaces
-- [x] Post-build review thresholds are now governed by explicit deterministic
-  review-gate policies
-- [x] Builder delivery now records lifecycle state and audit events across
-  prepare, approval request, approval refresh, rejection, and handoff
-- [x] Workspace records are now queryable as shared joins over jobs,
-  artifacts, approvals, and delivery bundles
-- [x] Operator report and CLI now expose plans, traces, workspaces,
-  deliveries, and handoff actions
+- [x] Build and review jobs now persist shared `ProductJobRecord` metadata in
+  the control plane
+- [x] Retained artifact records now track policy, expiry, recoverability, and
+  active/expired state across build, review, trace, and delivery-bundle
+  outputs
+- [x] Shared policy now covers job persistence, artifact retention, delivery,
+  review-gate, and external gateway defaults
+- [x] Per-job usage, token, and cost data now land in a durable shared ledger
+- [x] Operator report and CLI now expose persisted jobs, retained artifacts,
+  cost-ledger entries, and recorded-cost totals
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, tag, GitHub Release, and wiki update
 
 ## Next — Product Closure (not scope expansion)
 
-### Priority 1 — Shared Persistence And Policy Closure
+### Priority 1 — Review And Policy Boundary Closure
 
-- [ ] Add artifact retention and recovery rules across shared control-plane
-  records
-- [ ] Extend the policy model to job, artifact, delivery, and external gateway
-  decisions
-- [ ] Persist richer job metadata, execution, artifact, and cost records
-  through the shared control plane
-
-### Priority 2 — Observability And Entry Surfaces
-
-- [ ] Record per-job model usage and token cost
 - [ ] Route Telegram/API review entrypoints through `ReviewService`
 - [ ] Bring repo/diff analysis under the shared execution and policy boundary
+- [ ] Support approvals for risky execution and external delivery
+
+### Priority 2 — Runtime Budget Control
+
+- [ ] Add hard budget, soft budget, and stop-loss behavior
+- [ ] Surface cost and margin hints to the operator
+- [ ] Make escalation budget-aware
 
 ### Priority 3 — Honest Operator Workflow
 
 - [ ] Reject unsupported remote-acquisition work cleanly and honestly
-- [ ] Add hard, soft, and stop-loss budget behavior
+- [ ] Track richer job failures, retries, and durations
+- [ ] Add compliance-friendly retention and evidence packaging
 - [ ] Build a live operator backend/UI on top of the current CLI and TS
   contracts
 
@@ -92,8 +86,8 @@
 
 - CLI token overhead: 26k tokens for simple "Ahoj" (Claude adds CLAUDE.md context)
 - No operator dashboard UI yet (CLI + mock TS surface only)
-- Shared artifacts, plans, deliveries, and workspaces exist now, but retention
-  and cost-ledger policy are still incomplete
+- Shared persistence, retention, and cost-ledger foundations now exist, but
+  runtime budget enforcement and evidence packaging are still incomplete
 - Planner output is now durable and queryable, but not yet a full distributed
   execution history
 - Semantic model uses ~1.5GB RAM
