@@ -37,20 +37,20 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,286+** | **current suite** | **$0.00** |
+| **Total** | **1,290+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.9.0)
+## Recent Coverage Additions (v1.9.1)
 
-- builder verification artifact coverage for suite-level and per-step
-  verification reports
-- build delivery bundle coverage for verification artifact ids/summaries and
-  richer acceptance handoff summaries
-- policy-block coverage for unsupported mutable build sources under
-  source-aware build execution policies
-- runtime model coverage for higher-level local/operator/enterprise operating
-  profiles and build execution policy exposure
+- acceptance model coverage for required-vs-optional criteria and evaluator
+  hints parsed from lightweight operator/CLI strings
+- builder verdict coverage proving optional unmet criteria do not fail the
+  build while unmet required criteria still do
+- acceptance failure coverage for structured denial payloads and richer
+  unmet-required-criterion detail
+- operator intake coverage for parsing richer acceptance tags into builder
+  criteria objects
 - release verification repeated successfully through local lint, pytest, and
   operator typecheck gates
 

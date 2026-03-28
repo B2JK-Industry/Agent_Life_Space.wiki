@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.9.0)
+## Completed (v1.0.0 — v1.9.1)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,21 +24,19 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,286+ automated tests across the current suite, $0.00 token cost
+- [x] 1,290+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.9.0
+### Newly closed in v1.9.1
 
-- [x] Build execution now resolves explicit source-aware execution policies
-  before mutable workspace work starts and records those decisions as
-  control-plane traces
-- [x] Runtime model now exposes higher-level `local_owner`,
-  `operator_controlled`, and `enterprise_hardened` operating profiles layered
-  over the lower-level execution environment profiles
-- [x] Builder verification now persists suite-level plus per-step verification
-  artifacts and surfaces them through the build delivery bundle
-- [x] Acceptance reports now flow into delivery as richer operator handoff
-  summaries grouped by criterion status
+- [x] Acceptance criteria now support explicit required-vs-optional semantics
+  and evaluator hints parsed from operator/CLI strings
+- [x] Builder acceptance failures now emit structured denial payloads with
+  detailed unmet-required-criterion summaries
+- [x] Build delivery summaries now expose required/optional acceptance counts
+  plus blocking-vs-optional unmet criteria
+- [x] Strategy and backlog docs now reflect the Phase 2 acceptance-clarity
+  slice
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, GitHub Release, and wiki update
 
