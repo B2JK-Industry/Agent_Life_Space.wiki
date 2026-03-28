@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.9.0](Release-1.9.0)** | Phase 2 kickoff release highlights |
 | **[Release 1.8.2](Release-1.8.2)** | Phase 1 final closure release highlights |
 | **[Release 1.8.1](Release-1.8.1)** | Phase 1 delivery closure release highlights |
 | **[Release 1.7.0](Release-1.7.0)** | Runtime budget governance and review policy release highlights |
@@ -31,7 +32,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,285+ |
+| Tests | 1,286+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -39,18 +40,16 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.8.2`
+Current stable tag: `v1.9.0`
 
 Highlights:
-- review delivery now emits operator-summary and copy-paste-ready PR comment
-  artifacts as first-class handoff outputs
-- client-safe evidence export now reuses those handoff summary artifacts
-  instead of falling back to raw internal review formatting
-- structured denial payloads now cover tool policy, operator intake,
-  build/review delivery, and evidence-export blocker flows
-- CI now runs a dedicated reviewer handoff smoke suite
-- strategy and backlog docs are updated to reflect the phase-1 final closure
-  slice
+- build execution now resolves explicit source-aware execution policies before
+  mutable workspace work starts
+- runtime model now exposes higher-level `local_owner`,
+  `operator_controlled`, and `enterprise_hardened` operating profiles
+- build delivery bundles now include suite-level and per-step verification
+  artifacts plus richer acceptance handoff summaries
+- strategy and backlog docs are updated to mark the Phase 2 kickoff slice
 
 ## How it works (30 seconds)
 

@@ -37,23 +37,22 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,285+** | **current suite** | **$0.00** |
+| **Total** | **1,286+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.8.2)
+## Recent Coverage Additions (v1.9.0)
 
-- review handoff artifact coverage for operator summaries and copy-paste-ready
-  PR comments
-- client-safe review evidence export coverage that reuses those handoff
-  summaries with redaction-sensitive assertions
-- operator report coverage for structured denial detail in blocked-job inbox
-  entries
-- runtime blocked-flow coverage for structured denial payloads across intake,
-  tools, delivery, and evidence export
-- dedicated `tests/test_review_eval_smoke.py` CI coverage for reviewer handoff
-  smoke validation
-- release verification repeated successfully through local + GitHub CI gates
+- builder verification artifact coverage for suite-level and per-step
+  verification reports
+- build delivery bundle coverage for verification artifact ids/summaries and
+  richer acceptance handoff summaries
+- policy-block coverage for unsupported mutable build sources under
+  source-aware build execution policies
+- runtime model coverage for higher-level local/operator/enterprise operating
+  profiles and build execution policy exposure
+- release verification repeated successfully through local lint, pytest, and
+  operator typecheck gates
 
 ## Running Tests
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.8.2)
+## Completed (v1.0.0 — v1.9.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,18 +24,21 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,285+ automated tests across the current suite, $0.00 token cost
+- [x] 1,286+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.8.2
+### Newly closed in v1.9.0
 
-- [x] Review delivery now emits operator-summary and copy-paste-ready PR
-  comment artifacts as first-class handoff outputs
-- [x] Client-safe evidence export now reuses those handoff summaries instead of
-  falling back to raw internal review formatting
-- [x] Structured denial payloads now cover tool policy, operator intake,
-  build/review delivery, evidence export, and blocked-job reporting detail
-- [x] CI now runs dedicated reviewer handoff smoke coverage
+- [x] Build execution now resolves explicit source-aware execution policies
+  before mutable workspace work starts and records those decisions as
+  control-plane traces
+- [x] Runtime model now exposes higher-level `local_owner`,
+  `operator_controlled`, and `enterprise_hardened` operating profiles layered
+  over the lower-level execution environment profiles
+- [x] Builder verification now persists suite-level plus per-step verification
+  artifacts and surfaces them through the build delivery bundle
+- [x] Acceptance reports now flow into delivery as richer operator handoff
+  summaries grouped by criterion status
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, GitHub Release, and wiki update
 
