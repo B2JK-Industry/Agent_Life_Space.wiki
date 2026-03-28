@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.7.0)
+## Completed (v1.0.0 — v1.8.1)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,24 +24,21 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,273+ automated tests across the current suite, $0.00 token cost
+- [x] 1,280+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.7.0
+### Newly closed in v1.8.1
 
-- [x] Telegram and HTTP API review entrypoints now route through
-  `ReviewService` and persist consistent job, artifact, and trace metadata
-- [x] Review execution now uses deterministic shared policies for repo and diff
-  access, with explicit blocks for unsupported sources and review modes
-- [x] Operator intake now applies live hard-cap, soft-cap, and stop-loss budget
-  rules before runtime execution and diverts risky work into approvals
-- [x] Operator report and CLI now expose budget posture, warnings, remaining
-  daily/monthly envelope, and approval-aware intake outcomes
-- [x] Builder verification now prefers repo-local toolchains when available and
-  uses explicit verification results as the acceptance proxy when no criteria
-  are supplied
+- [x] Review delivery now uses the shared delivery lifecycle with explicit
+  approval linkage and post-approval handoff state
+- [x] Retained artifacts now support explicit prune behavior instead of staying
+  as metadata-only recovery records
+- [x] Evidence export now supports a client-safe review bundle mode for safer
+  operator and external handoff
+- [x] Operator report now exposes approval backlog detail and retention posture,
+  including expired/pruned retained-artifact counts
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
-  commit, tag, GitHub Release, and wiki update
+  commit, GitHub Release, and wiki update
 
 ## Next — Product Closure (not scope expansion)
 
@@ -49,19 +46,19 @@
 
 - [x] Route Telegram/API review entrypoints through `ReviewService`
 - [x] Bring repo/diff analysis under the shared execution and policy boundary
-- [ ] Support approvals for risky execution and external delivery
+- [x] Support approvals for risky execution and external delivery
 
 ### Priority 2 — Runtime Budget Control
 
 - [x] Add hard budget, soft budget, and stop-loss behavior
 - [x] Surface cost and margin hints to the operator
-- [ ] Make escalation budget-aware
+- [x] Make escalation budget-aware
 
 ### Priority 3 — Honest Operator Workflow
 
-- [ ] Reject unsupported remote-acquisition work cleanly and honestly
-- [ ] Track richer job failures, retries, and durations
-- [ ] Add compliance-friendly retention and evidence packaging
+- [x] Reject unsupported remote-acquisition work cleanly and honestly
+- [x] Track richer job failures, retries, and durations
+- [x] Add compliance-friendly retention and evidence packaging
 - [ ] Build a live operator backend/UI on top of the current CLI and TS
   contracts
 
@@ -87,9 +84,9 @@
 
 - CLI token overhead: 26k tokens for simple "Ahoj" (Claude adds CLAUDE.md context)
 - No operator dashboard UI yet (CLI + mock TS surface only)
-- Shared persistence, retention, and runtime budget enforcement now exist, but
-  escalation policy, evidence packaging, and remote acquisition handling are
-  still incomplete
+- Shared persistence, retention, runtime budget enforcement, and review-focused
+  evidence packaging now exist, but broader execution-policy unification and
+  live operator/backend surfaces are still incomplete
 - Planner output is now durable and queryable, but not yet a full distributed
   execution history
 - Semantic model uses ~1.5GB RAM

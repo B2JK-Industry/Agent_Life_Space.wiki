@@ -4,11 +4,11 @@
 
 ```
           /\
-         /  \      Security (127)
-        /    \     - 3 files: injection, audit, invariants
+         /  \      Security (130+)
+        /    \     - injection, audit, invariants, review/export hardening
        /------\
-      /        \   Governance (30+)
-     /          \  - policy, approval, operator, channel
+      /        \   Governance (40+)
+     /          \  - policy, approval, operator, control-plane reporting
     /------------\
    /              \ Routing & Adversarial (40+)
   /                \- eval, confusion, regression
@@ -31,26 +31,25 @@
 | E2E | 44 | `test_e2e_effectiveness.py` | $0.00 |
 | Security | 127 | `test_security.py`, `test_security_audit.py`, `test_security_invariants.py` | $0.00 |
 | Routing | 40+ | `test_routing_eval.py`, `test_routing_adversarial.py`, `test_routing_confusion.py` | $0.00 |
-| Governance | 30+ | `test_tool_governance.py`, `test_policy_regression.py`, `test_policy_simulation.py`, `test_approval_queue.py`, `test_multi_step_approval.py`, `test_operator_controls.py`, `test_channel_policy.py` | $0.00 |
+| Governance | 40+ | `test_tool_governance.py`, `test_policy_regression.py`, `test_policy_simulation.py`, `test_approval_queue.py`, `test_multi_step_approval.py`, `test_operator_controls.py`, `test_channel_policy.py`, `test_control_plane.py`, `test_control_plane_jobs.py` | $0.00 |
 | Memory | 30+ | `test_provenance.py`, `test_memory_conflicts.py`, `test_memory_consolidation.py`, `test_memory_separation.py`, `test_memory_inspection.py` | $0.00 |
 | Finance | 20+ | `test_budget_policy.py`, `test_risk_templates.py`, `test_finance_approval.py`, `test_proposal_lifecycle.py` | $0.00 |
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,273+** | **current suite** | **$0.00** |
+| **Total** | **1,280+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.7.0)
+## Recent Coverage Additions (v1.8.1)
 
-- `/api/review` happy-path and invalid-payload coverage for the shared review
-  runtime
-- deterministic review execution policy coverage, including source-based blocks
-- runtime intake budget-governance coverage for hard-cap, stop-loss, and
-  approval-gated execution
-- operator report coverage for budget posture and remaining envelope summaries
-- builder verification coverage for repo-local toolchain selection and explicit
-  verification-as-acceptance behavior
+- shared review delivery lifecycle coverage, including delivery record refresh
+  and explicit post-approval handoff
+- retained-artifact prune coverage that verifies expired snapshots are cleared
+  and marked non-recoverable
+- operator report coverage for approval backlog detail and retention posture
+- client-safe review evidence export coverage with redaction-sensitive output
+  checks
 - release verification repeated successfully through local + GitHub CI gates
 
 ## Running Tests
