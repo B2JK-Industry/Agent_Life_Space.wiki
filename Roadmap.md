@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.9.1)
+## Completed (v1.0.0 — v1.10.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,19 +24,19 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,290+ automated tests across the current suite, $0.00 token cost
+- [x] 1,297+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.9.1
+### Newly closed in v1.10.0
 
-- [x] Acceptance criteria now support explicit required-vs-optional semantics
-  and evaluator hints parsed from operator/CLI strings
-- [x] Builder acceptance failures now emit structured denial payloads with
-  detailed unmet-required-criterion summaries
-- [x] Build delivery summaries now expose required/optional acceptance counts
-  plus blocking-vs-optional unmet criteria
-- [x] Strategy and backlog docs now reflect the Phase 2 acceptance-clarity
-  slice
+- [x] Builder now has a bounded local implementation engine for explicit
+  structured workspace mutations instead of staying audit-marker only
+- [x] CLI and unified operator intake now carry structured implementation
+  plans through the shared builder runtime and planning surfaces
+- [x] Build jobs, delivery bundles, and persisted product-job metadata now
+  expose implementation mode plus per-operation execution results
+- [x] Strategy and backlog docs now reflect this larger Phase 2 builder
+  execution slice and move the next backlog back toward deeper builder work
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, GitHub Release, and wiki update
 
@@ -89,5 +89,7 @@
   live operator/backend surfaces are still incomplete
 - Planner output is now durable and queryable, but not yet a full distributed
   execution history
+- Builder now supports bounded structured execution, but still has no general
+  code generation or external delivery send path
 - Semantic model uses ~1.5GB RAM
 - trycloudflare URLs change on restart (no named tunnel)

@@ -37,20 +37,21 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,290+** | **current suite** | **$0.00** |
+| **Total** | **1,297+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.9.1)
+## Recent Coverage Additions (v1.10.0)
 
-- acceptance model coverage for required-vs-optional criteria and evaluator
-  hints parsed from lightweight operator/CLI strings
-- builder verdict coverage proving optional unmet criteria do not fail the
-  build while unmet required criteria still do
-- acceptance failure coverage for structured denial payloads and richer
-  unmet-required-criterion detail
-- operator intake coverage for parsing richer acceptance tags into builder
-  criteria objects
+- bounded builder implementation coverage for `replace_text`, `write_file`,
+  and `json_set` operations applied inside the managed workspace
+- failure-path coverage proving structured implementation plans return stable
+  denial payloads and per-operation failure detail when execution cannot
+  complete
+- CLI adapter coverage for carrying structured implementation plans into the
+  shared builder runtime
+- operator intake preview and conversion coverage for structured
+  implementation-plan metadata reaching planning and build handoff
 - release verification repeated successfully through local lint, pytest, and
   operator typecheck gates
 

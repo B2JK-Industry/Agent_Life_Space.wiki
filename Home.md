@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.10.0](Release-1.10.0)** | Phase 2 builder execution release highlights |
 | **[Release 1.9.1](Release-1.9.1)** | Phase 2 acceptance clarity release highlights |
 | **[Release 1.9.0](Release-1.9.0)** | Phase 2 kickoff release highlights |
 | **[Release 1.8.2](Release-1.8.2)** | Phase 1 final closure release highlights |
@@ -33,7 +34,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,290+ |
+| Tests | 1,297+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -41,17 +42,18 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.9.1`
+Current stable tag: `v1.10.0`
 
 Highlights:
-- acceptance criteria now support explicit required-vs-optional semantics and
-  evaluator hints parsed from CLI/operator intake strings
-- build failures now carry structured unmet-required-criterion denial detail
-  instead of generic acceptance rejection strings
-- build delivery summaries now expose required/optional acceptance counts and
-  blocking-vs-optional unmet criteria
-- strategy and backlog docs are updated to reflect the Phase 2 acceptance
-  clarity slice
+- builder now supports a bounded local implementation engine for explicit
+  `write_file`, `append_text`, `replace_text`, and `json_set` workspace
+  mutations
+- CLI and unified operator intake can now carry structured implementation
+  plans into the shared builder runtime
+- build jobs now persist implementation mode and per-operation execution
+  results into delivery bundles and product-job metadata
+- strategy and backlog docs are updated to reflect this bigger Phase 2 builder
+  execution slice
 
 ## How it works (30 seconds)
 
