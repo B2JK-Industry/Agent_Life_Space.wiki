@@ -37,22 +37,23 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,337+** | **current suite** | **$0.00** |
+| **Total** | **1,344+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.14.0)
+## Recent Coverage Additions (v1.15.0)
 
-- richer builder mutation coverage for insert-before, insert-after,
-  delete-text, and delete-file deterministic execution
-- builder capability guardrail coverage for operation-count and target-scope
-  blocking before mutable execution
-- provider receipt coverage for `obolos.tech`, including parsed receipts and
-  fallback on incomplete downstream responses
-- planner/runtime-model coverage for operation mix, capability limits, and
-  provider request/receipt modes
-- release verification repeated successfully through local lint, full pytest,
-  targeted builder/gateway/control-plane coverage, and operator typecheck
+- richer builder mutation coverage for deterministic `copy_file` and
+  `move_file` execution
+- builder capability guardrail coverage now validates both source and target
+  scope for file-moving operations
+- implementation-backed acceptance coverage now verifies changed operations,
+  changed paths, required operation types, and implementation mode in delivery
+  output
+- release-readiness policy coverage now validates fail-closed quality
+  regression handling and gateway posture warnings
+- orchestrator/reporting coverage now verifies release-readiness traces and
+  provider delivery outcomes in operator-visible output
 
 ## Running Tests
 
@@ -85,6 +86,7 @@ All gates are hard failures — no `|| true`:
 | Performance | timeout | < 60 seconds |
 | Architecture | grep | No duplicate persona, no hardcoded paths, sandbox default = "1" |
 | Security | pytest | test_security_audit.py passes |
+| Release readiness | `python -m agent --release-readiness` | must pass |
 
 ## Key Test Categories
 

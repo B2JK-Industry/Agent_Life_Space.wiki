@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.14.0)
+## Completed (v1.0.0 — v1.15.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,47 +24,46 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,337+ automated tests across the current suite, $0.00 token cost
+- [x] 1,344+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.14.0
+### Newly closed in v1.15.0
 
-- [x] Builder bounded local execution now supports richer insert/delete-safe
-  mutation types instead of only the earlier write/append/replace/json_set set
-- [x] Builder capability guardrails now validate operation count, operation
-  types, and declared target-file scope before mutable execution begins
-- [x] `obolos.tech` routes now carry provider-specific request/receipt modes
-  and parsed provider receipts instead of staying webhook-shaped only
-- [x] Provider fallback now also covers incomplete downstream receipts, not
-  only unavailable or retryable-failure routes
-- [x] Gateway traces and cost records now retain provider receipt metadata
-- [x] Strategy and backlog docs now reflect this stronger Phase 2 closure step
-  and move the next backlog toward semantic acceptance and final policy
-  unification
+- [x] Builder bounded local execution now supports deterministic `copy_file`
+  and `move_file` operations in addition to the earlier structured mutation set
+- [x] Builder capability guardrails now validate both source and target scope
+  for file-moving operations before mutable execution begins
+- [x] Acceptance and delivery output now surface implementation-backed summary
+  data over changed operations, changed paths, operation types, and mode
+- [x] Release readiness now has a deterministic runtime/CLI/CI gate instead of
+  living only as a planning judgment
+- [x] Provider delivery outcomes now flow into operator reporting and delivery
+  summaries instead of staying only as raw provider receipt detail
+- [x] Controlled-environment deployment documentation now exists for
+  local-owner, operator-controlled, and enterprise-hardened Phase 2 posture
+- [x] Strategy and backlog docs now mark Builder v1 as effectively
+  `complete_for_phase` and pivot the next queue toward Phase 3 operatorization
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, GitHub Release, and wiki update
 
-## Next — Product Closure (not scope expansion)
+## Next — Phase 3 Operatorization
 
-### Priority 1 — Review And Policy Boundary Closure
+### Priority 1 — Stronger Runtime Capability Binding
 
-- [x] Route Telegram/API review entrypoints through `ReviewService`
-- [x] Bring repo/diff analysis under the shared execution and policy boundary
-- [x] Support approvals for risky execution and external delivery
+- [ ] Bind review, verify, and deliver planner phases to stronger runtime capabilities
+- [ ] Finish provider-specific operator delivery workflow beyond the current report/CLI surfaces
+- [ ] Push policy toward one broader runtime action boundary
 
-### Priority 2 — Runtime Budget Control
+### Priority 2 — Telemetry And Cost Feedback
 
-- [x] Add hard budget, soft budget, and stop-loss behavior
-- [x] Surface cost and margin hints to the operator
-- [x] Make escalation budget-aware
+- [ ] Deepen persisted runtime telemetry beyond current product-job summaries
+- [ ] Improve real cost estimation and operator cost feedback
+- [ ] Expand gateway semantics beyond one-provider Phase 2 behavior
 
-### Priority 3 — Honest Operator Workflow
+### Priority 3 — Harder Architecture Invariants
 
-- [x] Reject unsupported remote-acquisition work cleanly and honestly
-- [x] Track richer job failures, retries, and durations
-- [x] Add compliance-friendly retention and evidence packaging
-- [ ] Build a live operator backend/UI on top of the current CLI and TS
-  contracts
+- [ ] Add stronger architecture invariants for cross-domain boundaries
+- [ ] Build a live operator backend/UI on top of the current CLI and TS contracts
 
 ### Priority 4 — External Identity
 
@@ -88,12 +87,14 @@
 
 - CLI token overhead: 26k tokens for simple "Ahoj" (Claude adds CLAUDE.md context)
 - No operator dashboard UI yet (CLI + mock TS surface only)
-- Shared persistence, retention, runtime budget enforcement, and review-focused
-  evidence packaging now exist, but broader execution-policy unification and
-  live operator/backend surfaces are still incomplete
-- Planner output is now durable and queryable, but not yet a full distributed
+- Shared persistence, retention, runtime budget enforcement, provider delivery
+  outcomes, and release-readiness gating now exist, but broader
+  execution-policy unification and live operator/backend surfaces are still
+  incomplete
+- Planner output is durable and queryable, but not yet a full distributed
   execution history
 - Builder now supports richer bounded structured execution and explicit
-  external delivery send paths, but still has no general code generation
+  external delivery send paths, but still has no general code generation or
+  semantic requirement engine
 - Semantic model uses ~1.5GB RAM
 - trycloudflare URLs change on restart (no named tunnel)

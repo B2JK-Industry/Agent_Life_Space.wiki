@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.15.0](Release-1.15.0)** | Phase 2 closure and release-readiness release highlights |
 | **[Release 1.14.0](Release-1.14.0)** | Phase 2 builder engine v2 and provider receipt release highlights |
 | **[Release 1.12.0](Release-1.12.0)** | Phase 2 verification hardening release highlights |
 | **[Release 1.11.0](Release-1.11.0)** | Phase 2 structured acceptance release highlights |
@@ -37,7 +38,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,337+ |
+| Tests | 1,344+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -45,16 +46,16 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.14.0`
+Current stable tag: `v1.15.0`
 
 Highlights:
-- builder now supports richer deterministic insert/delete-safe mutations plus
-  capability guardrails before mutable execution
-- `obolos.tech` gateway routes now use provider-specific request/receipt
-  semantics and can fall back when a downstream receipt is incomplete
-- build delivery and gateway audit data now carry provider receipt metadata
-- Phase 2 backlog now pivots toward semantic acceptance, policy unification,
-  and final closure work instead of more gateway basics
+- builder bounded execution now supports deterministic `copy_file` and
+  `move_file` operations alongside the earlier structured mutation set
+- acceptance and delivery handoff now carry implementation-backed summaries
+  over changed operations, paths, operation types, and implementation mode
+- release readiness now has a real deterministic gate in runtime, CLI, and CI
+- controlled-environment deployment guidance now documents local-owner,
+  operator-controlled, and enterprise-hardened Phase 2 posture
 
 ## How it works (30 seconds)
 
