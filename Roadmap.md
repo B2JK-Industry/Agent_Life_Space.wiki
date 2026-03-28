@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.11.0)
+## Completed (v1.0.0 — v1.12.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,21 +24,24 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,303+ automated tests across the current suite, $0.00 token cost
+- [x] 1,318+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.11.0
+### Newly closed in v1.12.0
 
-- [x] Builder acceptance criteria now survive as structured objects through
-  CLI JSON input, unified operator intake, planner output, and builder handoff
-- [x] Planner output now exposes acceptance-summary metadata with required,
-  optional, structured, evaluator, and kind breakdown before execution starts
-- [x] Deterministic acceptance evaluation now covers structured workspace
-  text/JSON checks, change-set path/count/docs checks, explicit
-  verification-kind targeting, and structured review thresholds
-- [x] Strategy and backlog docs now reflect this larger Phase 2 structured
-  acceptance slice and move the next backlog toward denials, golden cases,
-  smarter verification discovery, enterprise rules, and gateway contracts
+- [x] Builder verification discovery now resolves test, lint, and typecheck
+  from richer Python config, package scripts, Make targets, CI hints, and
+  repo-local toolchains
+- [x] Structured denial payloads now cover the remaining major social/API,
+  web, tool-execution, and finance-budget runtime boundaries
+- [x] Golden review verdict cases now run in CI alongside the existing smoke
+  coverage to pin clean, secret, and unsafe-pattern repo outcomes
+- [x] Runtime model and policy layers now expose the first explicit external
+  gateway contract plus internal, client-safe, and retained-trace
+  data-handling rules
+- [x] Strategy and backlog docs now reflect this larger Phase 2
+  verification-hardening slice and move the next backlog toward gateway
+  enforcement, precision telemetry, and tighter policy/config discipline
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, GitHub Release, and wiki update
 

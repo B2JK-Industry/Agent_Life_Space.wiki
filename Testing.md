@@ -37,23 +37,21 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,303+** | **current suite** | **$0.00** |
+| **Total** | **1,318+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.11.0)
+## Recent Coverage Additions (v1.12.0)
 
-- CLI acceptance-file coverage for loading mixed string and structured JSON
-  acceptance criteria into the shared builder runtime
-- operator intake preview coverage for `JobPlan.acceptance_summary`,
-  including required/optional/structured counts and evaluator breakdown
-- build-handoff coverage proving structured acceptance metadata survives
-  `OperatorIntake -> BuildIntake` conversion
-- end-to-end builder acceptance coverage for structured workspace text/JSON
-  checks, structured change-set requirements, and structured review-threshold
-  checks
+- builder verification-discovery coverage for package scripts, Make targets,
+  CI workflow hints, and repo-local Node toolchains
+- structured denial coverage for review API, web fetch/check flows, missing
+  tool handlers, handler exceptions, and finance-budget blocks
+- golden review verdict coverage for clean, secret, and unsafe-pattern repos
+- control-plane runtime-model coverage for gateway contracts and data-handling
+  rules
 - release verification repeated successfully through local lint, full pytest,
-  targeted builder/control-plane regression coverage, and operator typecheck
+  targeted Phase 2 regression coverage, and operator typecheck
 
 ## Running Tests
 
