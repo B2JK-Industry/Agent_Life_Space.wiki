@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.8.2](Release-1.8.2)** | Phase 1 final closure release highlights |
 | **[Release 1.8.1](Release-1.8.1)** | Phase 1 delivery closure release highlights |
 | **[Release 1.7.0](Release-1.7.0)** | Runtime budget governance and review policy release highlights |
 | **[Release 1.6.0](Release-1.6.0)** | Unified control-plane persistence and retention release highlights |
@@ -30,7 +31,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,280+ |
+| Tests | 1,285+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -38,18 +39,17 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.8.1`
+Current stable tag: `v1.8.2`
 
 Highlights:
-- review delivery now converges on the shared `DeliveryPackage` /
-  `DeliveryRecord` lifecycle with explicit approval and handoff state
-- retained artifacts now support a real prune workflow through the control
-  plane and CLI instead of staying as metadata-only records
-- evidence export now supports a client-safe review mode for safer operator and
-  external handoff
-- operator report now surfaces approval backlog detail and retention posture,
-  including expired/pruned counts
-- strategy and backlog docs are updated to reflect the phase-1 delivery closure
+- review delivery now emits operator-summary and copy-paste-ready PR comment
+  artifacts as first-class handoff outputs
+- client-safe evidence export now reuses those handoff summary artifacts
+  instead of falling back to raw internal review formatting
+- structured denial payloads now cover tool policy, operator intake,
+  build/review delivery, and evidence-export blocker flows
+- CI now runs a dedicated reviewer handoff smoke suite
+- strategy and backlog docs are updated to reflect the phase-1 final closure
   slice
 
 ## How it works (30 seconds)

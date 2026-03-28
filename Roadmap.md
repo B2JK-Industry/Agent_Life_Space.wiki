@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.8.1)
+## Completed (v1.0.0 — v1.8.2)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,19 +24,18 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,280+ automated tests across the current suite, $0.00 token cost
+- [x] 1,285+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.8.1
+### Newly closed in v1.8.2
 
-- [x] Review delivery now uses the shared delivery lifecycle with explicit
-  approval linkage and post-approval handoff state
-- [x] Retained artifacts now support explicit prune behavior instead of staying
-  as metadata-only recovery records
-- [x] Evidence export now supports a client-safe review bundle mode for safer
-  operator and external handoff
-- [x] Operator report now exposes approval backlog detail and retention posture,
-  including expired/pruned retained-artifact counts
+- [x] Review delivery now emits operator-summary and copy-paste-ready PR
+  comment artifacts as first-class handoff outputs
+- [x] Client-safe evidence export now reuses those handoff summaries instead of
+  falling back to raw internal review formatting
+- [x] Structured denial payloads now cover tool policy, operator intake,
+  build/review delivery, evidence export, and blocked-job reporting detail
+- [x] CI now runs dedicated reviewer handoff smoke coverage
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, GitHub Release, and wiki update
 
