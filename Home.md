@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.14.0](Release-1.14.0)** | Phase 2 builder engine v2 and provider receipt release highlights |
 | **[Release 1.12.0](Release-1.12.0)** | Phase 2 verification hardening release highlights |
 | **[Release 1.11.0](Release-1.11.0)** | Phase 2 structured acceptance release highlights |
 | **[Release 1.10.0](Release-1.10.0)** | Phase 2 builder execution release highlights |
@@ -36,7 +37,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,318+ |
+| Tests | 1,337+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -44,16 +45,16 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.12.0`
+Current stable tag: `v1.14.0`
 
 Highlights:
-- builder verification discovery now resolves test, lint, and typecheck
-  commands from richer Python, Node/TS, Make, and CI signals
-- structured denial payloads now reach the remaining social/API, web, tool,
-  and finance-budget runtime boundaries
-- review quality is now guarded by both smoke and golden verdict suites in CI
-- runtime model now exposes the first explicit external gateway contract plus
-  enterprise-oriented data-handling rules
+- builder now supports richer deterministic insert/delete-safe mutations plus
+  capability guardrails before mutable execution
+- `obolos.tech` gateway routes now use provider-specific request/receipt
+  semantics and can fall back when a downstream receipt is incomplete
+- build delivery and gateway audit data now carry provider receipt metadata
+- Phase 2 backlog now pivots toward semantic acceptance, policy unification,
+  and final closure work instead of more gateway basics
 
 ## How it works (30 seconds)
 

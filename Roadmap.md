@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.12.0)
+## Completed (v1.0.0 — v1.14.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,24 +24,23 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,318+ automated tests across the current suite, $0.00 token cost
+- [x] 1,337+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.12.0
+### Newly closed in v1.14.0
 
-- [x] Builder verification discovery now resolves test, lint, and typecheck
-  from richer Python config, package scripts, Make targets, CI hints, and
-  repo-local toolchains
-- [x] Structured denial payloads now cover the remaining major social/API,
-  web, tool-execution, and finance-budget runtime boundaries
-- [x] Golden review verdict cases now run in CI alongside the existing smoke
-  coverage to pin clean, secret, and unsafe-pattern repo outcomes
-- [x] Runtime model and policy layers now expose the first explicit external
-  gateway contract plus internal, client-safe, and retained-trace
-  data-handling rules
-- [x] Strategy and backlog docs now reflect this larger Phase 2
-  verification-hardening slice and move the next backlog toward gateway
-  enforcement, precision telemetry, and tighter policy/config discipline
+- [x] Builder bounded local execution now supports richer insert/delete-safe
+  mutation types instead of only the earlier write/append/replace/json_set set
+- [x] Builder capability guardrails now validate operation count, operation
+  types, and declared target-file scope before mutable execution begins
+- [x] `obolos.tech` routes now carry provider-specific request/receipt modes
+  and parsed provider receipts instead of staying webhook-shaped only
+- [x] Provider fallback now also covers incomplete downstream receipts, not
+  only unavailable or retryable-failure routes
+- [x] Gateway traces and cost records now retain provider receipt metadata
+- [x] Strategy and backlog docs now reflect this stronger Phase 2 closure step
+  and move the next backlog toward semantic acceptance and final policy
+  unification
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, GitHub Release, and wiki update
 
@@ -94,7 +93,7 @@
   live operator/backend surfaces are still incomplete
 - Planner output is now durable and queryable, but not yet a full distributed
   execution history
-- Builder now supports bounded structured execution, but still has no general
-  code generation or external delivery send path
+- Builder now supports richer bounded structured execution and explicit
+  external delivery send paths, but still has no general code generation
 - Semantic model uses ~1.5GB RAM
 - trycloudflare URLs change on restart (no named tunnel)

@@ -37,21 +37,22 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,318+** | **current suite** | **$0.00** |
+| **Total** | **1,337+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.12.0)
+## Recent Coverage Additions (v1.14.0)
 
-- builder verification-discovery coverage for package scripts, Make targets,
-  CI workflow hints, and repo-local Node toolchains
-- structured denial coverage for review API, web fetch/check flows, missing
-  tool handlers, handler exceptions, and finance-budget blocks
-- golden review verdict coverage for clean, secret, and unsafe-pattern repos
-- control-plane runtime-model coverage for gateway contracts and data-handling
-  rules
+- richer builder mutation coverage for insert-before, insert-after,
+  delete-text, and delete-file deterministic execution
+- builder capability guardrail coverage for operation-count and target-scope
+  blocking before mutable execution
+- provider receipt coverage for `obolos.tech`, including parsed receipts and
+  fallback on incomplete downstream responses
+- planner/runtime-model coverage for operation mix, capability limits, and
+  provider request/receipt modes
 - release verification repeated successfully through local lint, full pytest,
-  targeted Phase 2 regression coverage, and operator typecheck
+  targeted builder/gateway/control-plane coverage, and operator typecheck
 
 ## Running Tests
 
