@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (v1.0.0 — v1.10.0)
+## Completed (v1.0.0 — v1.11.0)
 
 - [x] Core architecture (orchestrator, router, watchdog, job runner)
 - [x] 4-type memory system (working, episodic, semantic, procedural) + provenance model
@@ -24,19 +24,21 @@
 - [x] Workspace persistence — SQLite, audit trail, owner_id recovery, TTL cleanup
 - [x] Finance — budget policy (hard/soft caps), risk templates, stale proposal detection
 - [x] CI quality gates — mypy, ruff, 1000+ test count, 60s performance budget, architecture invariants
-- [x] 1,297+ automated tests across the current suite, $0.00 token cost
+- [x] 1,303+ automated tests across the current suite, $0.00 token cost
 - [x] Documentation: SECURITY_MODEL.md, LEARNING_MODEL.md, OPERATOR_HANDBOOK.md, PRODUCT_IDENTITY.md
 
-### Newly closed in v1.10.0
+### Newly closed in v1.11.0
 
-- [x] Builder now has a bounded local implementation engine for explicit
-  structured workspace mutations instead of staying audit-marker only
-- [x] CLI and unified operator intake now carry structured implementation
-  plans through the shared builder runtime and planning surfaces
-- [x] Build jobs, delivery bundles, and persisted product-job metadata now
-  expose implementation mode plus per-operation execution results
-- [x] Strategy and backlog docs now reflect this larger Phase 2 builder
-  execution slice and move the next backlog back toward deeper builder work
+- [x] Builder acceptance criteria now survive as structured objects through
+  CLI JSON input, unified operator intake, planner output, and builder handoff
+- [x] Planner output now exposes acceptance-summary metadata with required,
+  optional, structured, evaluator, and kind breakdown before execution starts
+- [x] Deterministic acceptance evaluation now covers structured workspace
+  text/JSON checks, change-set path/count/docs checks, explicit
+  verification-kind targeting, and structured review thresholds
+- [x] Strategy and backlog docs now reflect this larger Phase 2 structured
+  acceptance slice and move the next backlog toward denials, golden cases,
+  smarter verification discovery, enterprise rules, and gateway contracts
 - [x] Release workflow repeated successfully with GitHub merge, verified merge
   commit, GitHub Release, and wiki update
 

@@ -37,23 +37,23 @@
 | Workspace | 15+ | `test_workspace_persistence.py`, `test_workspace_recovery.py`, `test_workspace_limits.py` | $0.00 |
 | Regression | 14 | `test_audit_v2_regressions.py` | $0.00 |
 | Other | 30+ | `test_smoke.py`, `test_action_envelope.py`, `test_agent_status.py`, `test_explanation.py`, etc. | $0.00 |
-| **Total** | **1,297+** | **current suite** | **$0.00** |
+| **Total** | **1,303+** | **current suite** | **$0.00** |
 
 All tests are offline. No API calls, no network, no Docker needed.
 
-## Recent Coverage Additions (v1.10.0)
+## Recent Coverage Additions (v1.11.0)
 
-- bounded builder implementation coverage for `replace_text`, `write_file`,
-  and `json_set` operations applied inside the managed workspace
-- failure-path coverage proving structured implementation plans return stable
-  denial payloads and per-operation failure detail when execution cannot
-  complete
-- CLI adapter coverage for carrying structured implementation plans into the
-  shared builder runtime
-- operator intake preview and conversion coverage for structured
-  implementation-plan metadata reaching planning and build handoff
-- release verification repeated successfully through local lint, pytest, and
-  operator typecheck gates
+- CLI acceptance-file coverage for loading mixed string and structured JSON
+  acceptance criteria into the shared builder runtime
+- operator intake preview coverage for `JobPlan.acceptance_summary`,
+  including required/optional/structured counts and evaluator breakdown
+- build-handoff coverage proving structured acceptance metadata survives
+  `OperatorIntake -> BuildIntake` conversion
+- end-to-end builder acceptance coverage for structured workspace text/JSON
+  checks, structured change-set requirements, and structured review-threshold
+  checks
+- release verification repeated successfully through local lint, full pytest,
+  targeted builder/control-plane regression coverage, and operator typecheck
 
 ## Running Tests
 

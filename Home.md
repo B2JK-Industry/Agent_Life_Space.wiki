@@ -16,6 +16,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
+| **[Release 1.11.0](Release-1.11.0)** | Phase 2 structured acceptance release highlights |
 | **[Release 1.10.0](Release-1.10.0)** | Phase 2 builder execution release highlights |
 | **[Release 1.9.1](Release-1.9.1)** | Phase 2 acceptance clarity release highlights |
 | **[Release 1.9.0](Release-1.9.0)** | Phase 2 kickoff release highlights |
@@ -34,7 +35,7 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | Metric | Value |
 |--------|-------|
 | Lines of code | ~20,000 |
-| Tests | 1,297+ |
+| Tests | 1,303+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
@@ -42,18 +43,18 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 
 ## Current Release
 
-Current stable tag: `v1.10.0`
+Current stable tag: `v1.11.0`
 
 Highlights:
-- builder now supports a bounded local implementation engine for explicit
-  `write_file`, `append_text`, `replace_text`, and `json_set` workspace
-  mutations
-- CLI and unified operator intake can now carry structured implementation
-  plans into the shared builder runtime
-- build jobs now persist implementation mode and per-operation execution
-  results into delivery bundles and product-job metadata
-- strategy and backlog docs are updated to reflect this bigger Phase 2 builder
-  execution slice
+- builder acceptance criteria now support structured metadata through CLI JSON,
+  unified intake, planner output, and builder handoff
+- deterministic acceptance evaluators now cover structured workspace text and
+  JSON checks, change-set path/count/docs checks, explicit verification-kind
+  targeting, and structured review thresholds
+- planner output now surfaces acceptance-summary metadata before execution,
+  including required, optional, structured, evaluator, and kind breakdown
+- strategy and backlog docs are updated to reflect this larger Phase 2
+  structured-acceptance slice
 
 ## How it works (30 seconds)
 
