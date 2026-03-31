@@ -164,10 +164,49 @@ Propose -> approve -> complete lifecycle. Human-in-the-loop for all expenses. Bu
 
 ---
 
+## Review (`agent/review/`)
+
+Bounded context for code review jobs.
+
+- **ReviewService** (`service.py`) — Orchestrates repo audit, PR review, release review
+- **Analyzers** (`analyzers.py`) — Repo structure, security patterns, diff analysis
+- **Verifier** (`verifier.py`) — False-positive reduction pass
+- **Redaction** (`redaction.py`) — Client-safe output (paths, hostnames, secrets redacted dynamically)
+- **Quality** (`quality.py`) — Golden case evaluation with trend tracking
+- **Storage** (`storage.py`) — SQLite persistence for jobs and artifacts
+
+---
+
+## Build (`agent/build/`)
+
+Bounded context for implementation jobs.
+
+- **BuildService** (`service.py`) — Workspace-bound execution with 10 mutation types
+- **Capabilities** (`capabilities.py`) — Capability catalog (impl, integration, devops, testing)
+- **Verification** (`verification.py`) — Test/lint/typecheck suite runner
+- **AcceptanceCriteria** (`models.py`) — Structured acceptance with auto/verify/review evaluators
+- **Storage** (`storage.py`) — SQLite persistence with WAL mode
+
+---
+
+## Control Plane (`agent/control/`)
+
+Shared infrastructure for job lifecycle, policies, delivery, and reporting.
+
+- **Policy** (`policy.py`) — 9+ deterministic policy types, unified `evaluate_runtime_action()` boundary
+- **Intake** (`intake.py`) — Unified operator intake: qualify, plan, route to build/review
+- **Gateway** (`gateway.py`) — External HTTP calls with approval, retry, rate limiting, provider routing
+- **State** (`state.py`) — Persisted plans, traces, deliveries, product jobs, cost ledger, cost accuracy
+- **Reporting** (`reporting.py`) — Operator report with 30+ metrics, inbox, budget posture
+- **Evidence Export** (`evidence_export.py`) — Traceability matrix, client-safe export
+
+---
+
 ## Other Modules
 
 - **Tasks** (`agent/tasks/manager.py`) — CRUD + priority queue + lifecycle (QUEUED -> RUNNING -> COMPLETED)
 - **Projects** (`agent/projects/manager.py`) — Project scoping and tracking
-- **Work** (`agent/work/workspace.py`) — Isolated workspace directories
+- **Work** (`agent/work/workspace.py`) — Isolated workspace directories with hash-chained audit trail
 - **Vault** (`agent/vault/secrets.py`) — Fernet AES-128 encryption, PBKDF2 key derivation (480K iterations)
 - **Logs** (`agent/logs/logger.py`) — Structured JSON logging, secret redaction, 10MB rotation
+- **Approval** (`agent/core/approval.py`) — Multi-step approval queue with SQLite persistence

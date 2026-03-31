@@ -10,57 +10,61 @@ Self-hosted autonomous AI agent that lives on your server. Thinks with Claude, a
 | **[Modules](Modules)** | All modules in detail |
 | **[Security](Security)** | Vault, sandbox, deny-by-default policy, channel enforcement |
 | **[API Reference](API-Reference)** | Agent-to-Agent HTTP API |
-| **[Deployment](Deployment)** | Setup, env vars, Cloudflare tunnel |
+| **[Deployment](Deployment)** | Setup, env vars, Docker, systemd |
 | **[Testing](Testing)** | Test pyramid, coverage, how to run |
-| **[Skills & Knowledge](Skills-and-Knowledge)** | What John knows and can do |
+| **[Skills & Knowledge](Skills-and-Knowledge)** | What the agent knows and can do |
 | **[Cron & Maintenance](Cron-and-Maintenance)** | Background jobs, health checks |
 | **[Finance](Finance)** | Budget, proposals, approval flow |
 | **[Roadmap](Roadmap)** | Backlog, priorities, known issues |
-| **[Release 1.15.0](Release-1.15.0)** | Phase 2 closure and release-readiness release highlights |
-| **[Release 1.14.0](Release-1.14.0)** | Phase 2 builder engine v2 and provider receipt release highlights |
-| **[Release 1.12.0](Release-1.12.0)** | Phase 2 verification hardening release highlights |
-| **[Release 1.11.0](Release-1.11.0)** | Phase 2 structured acceptance release highlights |
-| **[Release 1.10.0](Release-1.10.0)** | Phase 2 builder execution release highlights |
-| **[Release 1.9.1](Release-1.9.1)** | Phase 2 acceptance clarity release highlights |
-| **[Release 1.9.0](Release-1.9.0)** | Phase 2 kickoff release highlights |
-| **[Release 1.8.2](Release-1.8.2)** | Phase 1 final closure release highlights |
-| **[Release 1.8.1](Release-1.8.1)** | Phase 1 delivery closure release highlights |
-| **[Release 1.7.0](Release-1.7.0)** | Runtime budget governance and review policy release highlights |
-| **[Release 1.6.0](Release-1.6.0)** | Unified control-plane persistence and retention release highlights |
-| **[Release 1.5.0](Release-1.5.0)** | Durable planning and delivery lifecycle release highlights |
-| **[Release 1.4.5](Release-1.4.5)** | Builder delivery package and operator health release highlights |
-| **[Release 1.4.4](Release-1.4.4)** | Planner qualification and phase routing release highlights |
-| **[Release 1.4.3](Release-1.4.3)** | Runtime model and artifact planning release highlights |
-| **[Release 1.4.2](Release-1.4.2)** | Control-plane expansion release highlights |
+
+### Recent Releases
+
+| Release | Highlights |
+|---------|-----------|
+| **[v1.21.1](https://github.com/B2JK-Industry/Agent_Life_Space/releases/tag/v1.21.1)** | Deployment portability: dynamic identity in consolidation and redaction |
+| **[v1.21.0](https://github.com/B2JK-Industry/Agent_Life_Space/releases/tag/v1.21.0)** | Phase 3: cost feedback loop + unified policy boundary |
+| **[v1.20.0](https://github.com/B2JK-Industry/Agent_Life_Space/releases/tag/v1.20.0)** | Phase 3: runtime capability binding + /jobs + /deliver |
+| **[v1.19.0](https://github.com/B2JK-Industry/Agent_Life_Space/releases/tag/v1.19.0)** | Phase 3 kickoff: /intake + /report + /build Telegram commands |
+| **[v1.18.0](https://github.com/B2JK-Industry/Agent_Life_Space/releases/tag/v1.18.0)** | Security hardening (sandbox, CSV, shell escape) |
+| **[v1.17.0](https://github.com/B2JK-Industry/Agent_Life_Space/releases/tag/v1.17.0)** | Audit-driven quality release (7 bug fixes) |
 
 ## Stats
 
 | Metric | Value |
 |--------|-------|
-| Lines of code | ~20,000 |
-| Tests | 1,344+ |
+| Version | v1.21.1 |
+| Lines of code | ~39,000 |
+| Tests | 1,407+ |
 | Test token cost | $0.00 (all offline) |
 | Python version | 3.11+ |
 | LLM | Claude (Haiku/Sonnet/Opus cascade) |
-| Server | Acer Aspire V, i7-5500U, 8GB RAM, Ubuntu 24.04 |
+| Phases complete | Phase 0-2 (foundation, reviewer, builder) |
+| Phase in progress | Phase 3 (operatorization) |
 
-## Current Release
+## Telegram Commands
 
-Current stable tag: `v1.15.0`
-
-Highlights:
-- builder bounded execution now supports deterministic `copy_file` and
-  `move_file` operations alongside the earlier structured mutation set
-- acceptance and delivery handoff now carry implementation-backed summaries
-  over changed operations, paths, operation types, and implementation mode
-- release readiness now has a real deterministic gate in runtime, CLI, and CI
-- controlled-environment deployment guidance now documents local-owner,
-  operator-controlled, and enterprise-hardened Phase 2 posture
+| Command | Purpose |
+|---------|---------|
+| `/status` | Agent status |
+| `/health` | System health (CPU, RAM, modules) |
+| `/tasks` | Task list |
+| `/memory [keyword]` | Search memory |
+| `/budget` | Financial status |
+| `/review [path]` | Code review |
+| `/intake` | Unified operator intake (review/build) |
+| `/build` | Build shortcut |
+| `/jobs` | Product job listing |
+| `/deliver` | Delivery status and gateway send |
+| `/report` | Operator report (overview/inbox/budget/cost) |
+| `/sandbox [code]` | Run code in Docker sandbox |
+| `/wallet` | ETH/BTC wallet status |
+| `/runtime` | Background processes |
+| `/usage` | Token usage and costs |
 
 ## How it works (30 seconds)
 
 ```
-Daniel sends Telegram message
+Operator sends Telegram message
     |
 Input sanitization (prompt injection guard)
     |
