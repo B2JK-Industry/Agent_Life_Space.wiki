@@ -1,212 +1,226 @@
 # Modules
 
-## Core (`agent/core/`)
+Every Python module in `agent/`, what it does, and what NOT to put in it. The size column is the rough LOC budget — if a module starts to outgrow it, that's a signal to extract.
 
-### AgentOrchestrator (`agent.py`)
-Main lifecycle manager. Initializes all modules, registers message handlers, manages startup/shutdown.
-
-- Registers 6 message handlers (brain, memory, tasks, llm_router, logs, watchdog)
-- Registers 5 modules with watchdog
-- Registers 3 job types (memory_decay, health_check, process_next_task)
-- Background loops: heartbeat (15s), maintenance (1h)
-- PID lockfile prevents duplicate instances
-
-### MessageRouter (`router.py`)
-Async priority message queue with SQLite persistence.
-
-- Priority ordering: CRITICAL(0) > HIGH(1) > NORMAL(2) > LOW(3) > IDLE(4)
-- Dead Letter Queue for undeliverable messages
-- Retry with exponential backoff (base * 2^attempt)
-- TTL expiry on messages
-- Crash recovery: undelivered messages replayed from SQLite on restart
-
-### Message Protocol (`messages.py`)
-Pydantic-based message schema. All inter-module communication uses typed messages.
-
-- Immutable after creation (frozen=True)
-- Correlation IDs for request-response chains
-- 15+ message types (DECISION_REQUEST, MEMORY_STORE, TASK_CREATE, etc.)
-- 8 module IDs (BRAIN, MEMORY, TASKS, etc.)
-
-### AgentLoop (`agent_loop.py`)
-Background work queue. Processes tasks one at a time via Claude CLI.
-
-- Queue-based: `deque[WorkItem]` with max size (50)
-- Circuit breaker: 3 consecutive errors -> 30s pause
-- Programming task detection (regex-based) for `--dangerously-skip-permissions`
-- Input sanitization: control chars stripped, max 2000 chars
-- Model selection per task type (Haiku/Sonnet/Opus)
-
-### LLM Router (`llm_router.py`)
-Template-based LLM communication. Anti-hallucination.
-
-- All prompts are templates (no free text)
-- All responses validated against JSON schema
-- Retry with error feedback on invalid response (max 3)
-- Respects `request.model` parameter (default: Sonnet)
-
-### LLM Provider (`llm_provider.py`)
-Provider-agnostic LLM interface. Three backends:
-
-| Backend | Class | Use case |
-|---------|-------|----------|
-| CLI | `ClaudeCliProvider` | Claude Code subprocess (Max subscription, $0) |
-| Anthropic API | `AnthropicProvider` | Direct SDK, tool_use support |
-| OpenAI API | `OpenAiProvider` | GPT, Ollama, vLLM, any OpenAI-compatible endpoint |
-
-Config via env: `LLM_BACKEND=cli|api`, `LLM_PROVIDER=anthropic|openai|local`.
-
-### Model Router (`models.py`)
-Task classification and provider-agnostic model selection.
-
-| Task Type | Tier | Anthropic | OpenAI | Timeout |
-|-----------|------|-----------|--------|---------|
-| simple, greeting, factual | FAST | Haiku | GPT-4o-mini | 60s |
-| chat, analysis, work_queue | BALANCED | Sonnet | GPT-4o | 180s |
-| programming | POWERFUL | Opus | o3 | 300s |
-
-### Watchdog (`watchdog.py`)
-Health monitoring for all modules. Heartbeat-based, with psutil system metrics.
-
-### Job Runner (`job_runner.py`)
-Async job execution with concurrency limits, retry, circuit breaker, dead letter queue.
-
-### Sandbox (`sandbox.py`)
-Docker-based code execution. Security flags: `--read-only`, `--network=none`, `--no-new-privileges`, `--pids-limit=50`, `--memory=256m`.
-
-Image whitelist: `python:3.12-slim`, `node:20-slim`, `alpine:latest`, `ruby:3.2-slim`.
-
-### Web Access (`web.py`)
-HTTP client for fetching URLs, scraping text, DuckDuckGo search. Rate limited (10/min), 15s timeout.
-
-### Maintenance (`maintenance.py`)
-Server maintenance: kill stale processes, clean cache, check disk/RAM/network.
+> **Where to add code.** Find the bounded context first (build, review, control plane, ...). The orchestrator wires everything; nothing reaches across boundaries with `getattr` or direct `_private` access. Architecture invariants (`tests/test_architecture_invariants.py`) enforce this.
 
 ---
 
-## Brain (`agent/brain/`)
+## `agent/core/` — Orchestration & primitives
 
-### Decision Engine (`decision_engine.py`)
-Policy-based routing: should a task use algorithm, LLM, or hybrid approach?
+The core never depends on individual bounded contexts. It's the wiring + primitives layer that everything else builds on.
 
-### Internal Dispatcher (`dispatcher.py`)
-Handles deterministic queries without LLM: status, health, tasks, skills, budget, identity. Pattern matching + semantic router fallback.
+| File | Purpose |
+|---|---|
+| `agent.py` | `AgentOrchestrator` — lifecycle, dependency wiring, signal handling, setup doctor, release readiness, LLM probe |
+| `brain.py` | `AgentBrain` — channel-agnostic 9-layer pipeline (see [Architecture](Architecture)) |
+| `llm_provider.py` | `LLMProvider` ABC + `ClaudeCliProvider`, `AnthropicProvider`, `OpenAiProvider`, `DetachedLLMProvider`. Headless auto-approve, sandbox lockdown |
+| `models.py` | Task classification + provider-agnostic model tier resolution (FAST/BALANCED/POWERFUL) |
+| `tool_executor.py` | Calls registered tool handlers with `ToolPolicy` enforcement |
+| `tool_policy.py` | Capability manifest + deterministic policy decision (deny-by-default) |
+| `tool_loop.py` | `ToolUseLoop` — multi-turn function calling for the API backend |
+| `tools.py` | Tool registry that maps `tool_name → handler` |
+| `approval.py` | Pure approval domain logic (request/decision lifecycle) |
+| `approval_storage.py` | SQLite persistence for the approval queue |
+| `cron.py` | `AgentCron` — 12 background loops (heartbeat, maintenance, log retention, dead-man-switch, ...) |
+| `agent_loop.py` | Background work queue with circuit breaker |
+| `sandbox.py` | Docker subprocess wrapper (read-only, no-network, image whitelist) |
+| `sandbox_executor.py` | High-level sandbox execution with workspace creation |
+| `web.py` | HTTP fetch + DuckDuckGo search (rate limited, 15s timeout) |
+| `maintenance.py` | Server maintenance: stale process kill, cache clean, disk/RAM checks |
+| `status.py` | `AgentStatusModel` state machine (IDLE/THINKING/EXECUTING/...) |
+| `explanation.py` | `ExplanationLog` — records routing/policy/learning/memory context per decision |
+| `action.py` | `ActionEnvelope` — full request/policy/execute/result lifecycle record |
+| `operator.py` | `OperatorControls` — runtime kill switches and per-tool overrides |
+| `paths.py` | Project root resolution, no silent home fallback |
+| `identity.py` | Agent identity + owner profile (post-onboarding capture) |
+| `persona.py` | System prompt templates, identity-aware persona resolution |
+| `response_quality.py` | `assess_quality()` for the post-routing escalation step |
+| `tool_router.py` | Pre-LLM context fetcher (weather, datetime, system health) |
 
-### Semantic Router (`semantic_router.py`)
-Embedding-based intent classification using `paraphrase-multilingual-MiniLM-L12-v2`. Classifies user messages into intents (status, health, tasks, etc.) with confidence scores.
-
-### Tool Router (`tool_router.py`)
-Pre-fetches contextual data before LLM call: weather, crypto prices, datetime, system health.
-
-### Skills (`skills.py`)
-Skill registry loaded from `skills.json`. Tracks confidence, test results, mastery level.
-
-### Knowledge (`knowledge.py`)
-Knowledge base from `.md` files. Categories: people, projects, skills, systems, learned.
-
-### Learning (`learning.py`)
-Outcome tracking for skills. Records success/failure, adjusts confidence, augments prompts with past errors.
-
-### Programmer (`programmer.py`)
-Code review and generation. Static analysis: import checks, function length, complexity, security patterns.
-
----
-
-## Memory (`agent/memory/`)
-
-### MemoryStore (`store.py`)
-4-type memory with SQLite backend:
-
-| Type | Purpose | Decay Rate |
-|------|---------|-----------|
-| WORKING | Current context | Fast |
-| EPISODIC | What happened | Medium |
-| SEMANTIC | Facts, knowledge | Slow |
-| PROCEDURAL | How to do things | Slowest |
-
-Relevance scoring: tag overlap (Jaccard) + recency boost + access frequency + decay factor.
-
-### Persistent Conversation (`persistent_conversation.py`)
-CLI-per-call context preservation. Stores user+assistant pairs in SQLite. Builds context block (~2000-3000 tokens) with core facts + rolling summary + recent messages + relevant past exchanges.
-
-### Consolidation (`consolidation.py`)
-Episodic -> semantic/procedural transformation. Pattern detection: user preferences, skill results, system facts, error patterns, workflows. Deduplication.
-
-### RAG Index (`rag.py`)
-Retrieval-augmented generation over knowledge base. Embedding-based search, direct vs augment responses.
-
-### Semantic Cache (`semantic_cache.py`)
-Cache responses by semantic similarity. Threshold 0.90, TTL 1 hour.
+**Don't put here:** anything that knows about Telegram, the dashboard, or a specific LLM provider's wire format. Keep this layer transport-agnostic.
 
 ---
 
-## Social (`agent/social/`)
+## `agent/build/` — Build pipeline
 
-### Telegram Bot (`telegram_bot.py`)
-Raw Telegram Bot API polling. User whitelist, owner identification, message chunking (4096 char limit).
+Everything to do with executing implementation jobs. See [Build pipeline](Build-Pipeline) for the full lifecycle.
 
-### Telegram Handler (`telegram_handler.py`)
-Routes messages through agent brain. 16 slash commands. Safe mode for non-owners in groups. Typing indicator while Claude thinks.
-
-### Agent API (`agent_api.py`)
-HTTP API for agent-to-agent communication. Port 8420.
-- `POST /api/message` — send message (auth required)
-- `GET /api/status` — agent status (public)
-- `GET /api/health` — health check (public)
-- `POST /api/intel` — intelligence data exchange (auth required)
-
----
-
-## Finance (`agent/finance/`)
-
-### Finance Tracker (`tracker.py`)
-Propose -> approve -> complete lifecycle. Human-in-the-loop for all expenses. Budget limits (daily/monthly). Income recorded immediately. Audit trail.
+| File | Purpose |
+|---|---|
+| `service.py` | `BuildService` — workspace setup, codegen call, mutation apply, verification, acceptance, delivery |
+| `models.py` | `BuildJob`, `BuildOperation`, `BuildArtifact`, `AcceptanceCriteria`, `BuildImplementationMode`, ... |
+| `codegen.py` | LLM call that turns a description into `BuildOperation[]` |
+| `capabilities.py` | Capability catalog (impl, integration, devops, testing) |
+| `verification.py` | Test/lint/typecheck plan discovery + runner |
+| `storage.py` | `BuildStorage` — SQLite WAL persistence with whitelisted DDL identifiers |
+| `docker_executor.py` | Container-based build execution (256MB, no network during tests) |
 
 ---
 
-## Review (`agent/review/`)
+## `agent/review/` — Review pipeline
 
-Bounded context for code review jobs.
+Review jobs: repo audit, PR review, release review. See [Review pipeline](Review-Pipeline).
 
-- **ReviewService** (`service.py`) — Orchestrates repo audit, PR review, release review
-- **Analyzers** (`analyzers.py`) — Repo structure, security patterns, diff analysis
-- **Verifier** (`verifier.py`) — False-positive reduction pass
-- **Redaction** (`redaction.py`) — Client-safe output (paths, hostnames, secrets redacted dynamically)
-- **Quality** (`quality.py`) — Golden case evaluation with trend tracking
-- **Storage** (`storage.py`) — SQLite persistence for jobs and artifacts
-
----
-
-## Build (`agent/build/`)
-
-Bounded context for implementation jobs.
-
-- **BuildService** (`service.py`) — Workspace-bound execution with 10 mutation types
-- **Capabilities** (`capabilities.py`) — Capability catalog (impl, integration, devops, testing)
-- **Verification** (`verification.py`) — Test/lint/typecheck suite runner
-- **AcceptanceCriteria** (`models.py`) — Structured acceptance with auto/verify/review evaluators
-- **Storage** (`storage.py`) — SQLite persistence with WAL mode
+| File | Purpose |
+|---|---|
+| `service.py` | `ReviewService` — orchestrates intake → analyze → verify → report → artifacts |
+| `models.py` | `ReviewJob`, `ReviewIntake`, `ReviewFinding`, `ReviewReport`, `ExecutionTrace`, ... |
+| `analyzers.py` | `RepoStructureAnalyzer`, `SecurityAnalyzer`, `DiffAnalyzer` |
+| `verifier.py` | False-positive reduction (test files, mock markers, known-safe patterns) |
+| `redaction.py` | Client-safe export (paths, hostnames, secrets redacted dynamically) |
+| `quality.py` | Golden case evaluation with trend tracking against last release |
+| `storage.py` | `ReviewStorage` — SQLite persistence with whitelisted DDL identifiers |
 
 ---
 
-## Control Plane (`agent/control/`)
+## `agent/control/` — Control plane
 
-Shared infrastructure for job lifecycle, policies, delivery, and reporting.
+Cross-cutting concerns: policy, intake, gateway, state, reporting, evidence export, runtime LLM control, settlement, recurring workflows, multi-job pipelines.
 
-- **Policy** (`policy.py`) — 9+ deterministic policy types, unified `evaluate_runtime_action()` boundary
-- **Intake** (`intake.py`) — Unified operator intake: qualify, plan, route to build/review
-- **Gateway** (`gateway.py`) — External HTTP calls with approval, retry, rate limiting, provider routing
-- **State** (`state.py`) — Persisted plans, traces, deliveries, product jobs, cost ledger, cost accuracy
-- **Reporting** (`reporting.py`) — Operator report with 30+ metrics, inbox, budget posture
-- **Evidence Export** (`evidence_export.py`) — Traceability matrix, client-safe export
+| File | Purpose |
+|---|---|
+| `policy.py` | 9+ deterministic policy types, unified `evaluate_runtime_action()` boundary, `evaluate_release_readiness()` |
+| `intake.py` | Operator intake routing (qualify → preview → submit) |
+| `gateway.py` | External HTTP calls with approval, retry, rate limiting, provider routing |
+| `state.py` | `ControlPlaneStateService` — plans, traces, deliveries, product jobs, cost ledger, settlement requests |
+| `storage.py` | SQLite backend for control plane state |
+| `reporting.py` | `OperatorReportService` — 30+ metrics, inbox, budget posture |
+| `evidence_export.py` | Traceability matrix, internal vs client-safe export |
+| `llm_runtime.py` | `LlmRuntimeControlService` — persistent operator override (enable/disable, backend, provider) |
+| `recurring_workflows.py` | Schedule-based recurring jobs |
+| `pipelines.py` | Multi-job pipelines with stage gating |
+| `settlement.py` | 402/top-up settlement workflow |
+| `models.py` | Control plane domain models (TraceRecord, CostEntry, ...) |
+| `policy_payloads.py` | Structured machine-readable denial payloads |
+| `job_queries.py`, `artifact_queries.py` | Read-side query helpers |
+| `repo_acquisition.py` | Managed git clone for `git_url` intake |
 
 ---
 
-## Other Modules
+## `agent/brain/` — Reasoning & learning
 
-- **Tasks** (`agent/tasks/manager.py`) — CRUD + priority queue + lifecycle (QUEUED -> RUNNING -> COMPLETED)
-- **Projects** (`agent/projects/manager.py`) — Project scoping and tracking
-- **Work** (`agent/work/workspace.py`) — Isolated workspace directories with hash-chained audit trail
-- **Vault** (`agent/vault/secrets.py`) — Fernet AES-128 encryption, PBKDF2 key derivation (480K iterations)
-- **Logs** (`agent/logs/logger.py`) — Structured JSON logging, secret redaction, 10MB rotation
-- **Approval** (`agent/core/approval.py`) — Multi-step approval queue with SQLite persistence
+| File | Purpose |
+|---|---|
+| `dispatcher.py` | `InternalDispatcher` — pattern-matched deterministic responses (no LLM) |
+| `semantic_router.py` | Embedding-based intent classification (sentence-transformers fallback) |
+| `decision_engine.py` | Algorithm vs LLM vs hybrid routing |
+| `programmer.py` | Static analysis + code review helpers (deprecated execution path) |
+| `learning.py` | Outcome tracking, prompt augmentation, skill confidence updates |
+| `skills.py` | Skill registry from `skills.json` |
+| `knowledge.py` | Knowledge base from `.md` files (people, projects, systems, learned) |
+| `tool_router.py` | Pre-fetch contextual data before LLM call |
+
+---
+
+## `agent/memory/` — Persistent memory + RAG
+
+| File | Purpose |
+|---|---|
+| `store.py` | 4-type memory (`WORKING`, `EPISODIC`, `SEMANTIC`, `PROCEDURAL`) with provenance + decay + relevance scoring |
+| `persistent_conversation.py` | Per-chat conversation context preserved across CLI calls |
+| `consolidation.py` | Episodic → semantic/procedural transformation, deduplication |
+| `rag.py` | RAG over `agent/brain/knowledge/` |
+| `semantic_cache.py` | Cache responses by sentence-transformers similarity |
+| `inspection.py` | `MemoryInspector` — overview, verified facts, stale report, conflict report |
+
+---
+
+## `agent/social/` — Channels (Telegram, HTTP API, dashboard)
+
+| File | Purpose |
+|---|---|
+| `telegram_bot.py` | Raw Telegram Bot API (long-poll, send, webhook helpers, in-flight task tracking) |
+| `telegram_handler.py` | Slash commands, conversation buffering, typing indicator, owner identification |
+| `agent_api.py` | HTTP API on port 8420 — `/api/message`, `/api/review`, `/api/operator/*`, dashboard auth |
+| `dashboard.py` | Operator dashboard HTML + XSS-escaped data templates |
+| `channel.py` | `IncomingMessage`, `ChannelType` model |
+| `channel_policy.py` | Trust levels per channel, response filtering |
+| `request_identity.py` | Replay protection (HMAC + nonce cache with age-based eviction) |
+| `terminal_repl.py` | Local terminal REPL for offline testing |
+
+---
+
+## `agent/finance/` — Money
+
+| File | Purpose |
+|---|---|
+| `tracker.py` | `FinanceTracker` — propose/approve/complete/reject lifecycle, per-tx asyncio.Lock |
+| `budget_policy.py` | Hard cap, soft cap, stop-loss, single-tx approval cap |
+| `risk_templates.py` | Pre-defined risk levels for common expense categories |
+
+---
+
+## `agent/vault/` — Encrypted secrets
+
+| File | Purpose |
+|---|---|
+| `secrets.py` | `SecretsManager` — single-file v2 format, atomic writes, fail-fast on wrong key, legacy v1 migration |
+
+Full format spec: [Vault](Vault).
+
+---
+
+## `agent/logs/` — Structured logging + retention
+
+| File | Purpose |
+|---|---|
+| `logger.py` | `setup_tiered_logging()`, `_TierRouter`, `redact_secrets()`, legacy `AgentLogger` |
+| `retention.py` | `LogRetentionManager`, `resolve_tier(level, event)`, prefix tables |
+
+Full spec: [Tiered logging](Logging).
+
+---
+
+## `agent/tasks/` — Task lifecycle
+
+| File | Purpose |
+|---|---|
+| `manager.py` | CRUD + priority queue + state machine (QUEUED → RUNNING → COMPLETED) |
+
+---
+
+## `agent/projects/` — Project scoping
+
+| File | Purpose |
+|---|---|
+| `manager.py` | Group tasks under named projects, track progress |
+
+---
+
+## `agent/work/` — Isolated workspaces
+
+| File | Purpose |
+|---|---|
+| `workspace.py` | `WorkspaceManager` — per-job isolated dirs, hash-chained audit trail, recovery from SQLite |
+
+---
+
+## Cross-cutting conventions
+
+- **No cyclic imports.** Lazy imports inside methods are tolerated when they break a cycle, but they must be documented.
+- **No hardcoded paths.** Use `agent.core.paths.get_project_root()` (no silent home fallback).
+- **No silent fallbacks.** If config is missing, raise with a clear message. The setup doctor exists for a reason.
+- **Storage layers always use parameterized queries.** Dynamic DDL goes through a whitelist + identifier regex + escape pattern (see `agent/build/storage.py::_ensure_text_column`).
+- **Every public method has type annotations.** mypy is strict on the whole tree.
+- **Every new module has a test file.** Naming: `tests/test_<module>.py`.
+- **No `Any` in public signatures unless documented.** Internal code can use `Any` for orjson round-trips with a `cast`.
+
+---
+
+## How to find things
+
+| Looking for | Open |
+|---|---|
+| "Where does the agent decide what to call?" | `agent/core/brain.py::_process_inner` |
+| "Where is the LLM provider chosen?" | `agent/core/llm_provider.py::get_provider` (consults `agent/control/llm_runtime.py`) |
+| "Where do tools get called?" | `agent/core/tool_executor.py` (with `agent/core/tool_policy.py`) |
+| "Where does a Telegram message become an `IncomingMessage`?" | `agent/social/telegram_handler.py::handle` |
+| "Where does the dashboard render?" | `agent/social/dashboard.py` (HTML escaped via `esc()` helper) |
+| "Where is the cron loop?" | `agent/core/cron.py::AgentCron` |
+| "Where does the build pipeline live?" | `agent/build/service.py::BuildService.run_build` |
+| "Where does the review pipeline live?" | `agent/review/service.py::ReviewService.run_review` |
+| "Where is policy enforced?" | `agent/control/policy.py` |
+| "Where are operator HTTP endpoints?" | `agent/social/agent_api.py` (look for `_handle_operator_*`) |
+| "Where is the vault read/written?" | `agent/vault/secrets.py::SecretsManager` |
+| "Where do logs go?" | `agent/logs/logger.py::setup_tiered_logging` |
